@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.0.0
+
+- Preserve canonical display `species` and `nature` names (instead of lowercase IDs) in
+  `Sets.canonicalize` so packed teams match Pokémon Showdown's packed format and species names
+  longer than 18 characters (e.g. `Sinistcha-Masterpiece`) round-trip cleanly through Pokémon
+  Showdown's `TeamValidator`, while keeping `Team.canonicalize` slot sorting by species ID.
+
 ## 7.0.0
 
 - Only preserve lead slot ordering in `Team.canonicalize` in Generations 1–4.

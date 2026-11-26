@@ -42,9 +42,10 @@ describe('Team', () => {
 
     const canon = Team.canonicalize(team, GEN[9]);
     expect(canon.map(s => s.species)).toEqual([
-      'alakazam', 'gliscor', 'magearna', 'magnezone', 'tangrowth', 'tornadustherian',
+      'Alakazam', 'Gliscor', 'Magearna', 'Magnezone', 'Tangrowth', 'Tornadus-Therian',
     ]);
     expect(alakazam.name).toBeUndefined();
+    expect(alakazam.nature).toBe('Timid');
     expect(alakazam.level).toBe(100);
     expect(alakazam.ivs!.atk).toBe(0);
     expect(alakazam.moves).toEqual(['focusblast', 'psychic', 'recover', 'shadowball']);
@@ -53,8 +54,25 @@ describe('Team', () => {
 
     const gen4Canon = Team.canonicalize(team, GEN[4]);
     expect(gen4Canon.map(s => s.species)).toEqual([
-      'magnezone', 'alakazam', 'gliscor', 'magearna', 'tangrowth', 'tornadustherian',
+      'Magnezone', 'Alakazam', 'Gliscor', 'Magearna', 'Tangrowth', 'Tornadus-Therian',
     ]);
+
+    const sinistcha = Team.canonicalize([
+      {
+        name: 'Teacup',
+        species: 'sinistchamasterpiece',
+        item: 'Leftovers',
+        ability: 'Natural Cure',
+        nature: 'bold',
+        moves: ['Calm Mind', 'Shadow Ball'],
+      },
+    ], GEN[9]);
+    expect(sinistcha[0].species).toBe('Sinistcha-Masterpiece');
+    expect(sinistcha[0].name).toBeUndefined();
+    expect(sinistcha[0].nature).toBe('Bold');
+    expect(new Team(sinistcha, GEN[9]).pack()).toBe(
+      'Sinistcha-Masterpiece||leftovers|naturalcure|calmmind,shadowball|Bold||||||'
+    );
 
     const gen3Magnezone = Team.canonicalize([
       {
@@ -65,6 +83,19 @@ describe('Team', () => {
       },
     ], GEN[6])[0];
     expect(gen3Magnezone.ivs).toEqual({hp: 31, atk: 30, def: 31, spa: 30, spd: 31, spe: 30});
+    expect(gen3Magnezone.nature).toBe('Serious');
+
+    const gen2Marowak = Team.canonicalize([
+      {
+        species: 'Marowak',
+        item: 'Thick Club',
+        evs: {hp: 252, atk: 252, def: 252, spa: 252, spd: 252, spe: 252},
+        moves: ['Earthquake', 'Swords Dance'],
+      },
+    ], GEN[2])[0];
+    expect(gen2Marowak.species).toBe('Marowak');
+    expect(gen2Marowak.nature).toBeUndefined();
+    expect(gen2Marowak.evs!.atk).toBeLessThan(252);
 
     const gen1Alakazam = Team.canonicalize([
       {
@@ -99,7 +130,9 @@ describe('Team', () => {
     ];
 
     const canon = Team.canonicalize(team, CHAMPIONS);
-    expect(canon.map(s => s.species)).toEqual(['alakazam', 'tangrowth']);
+    expect(canon.map(s => s.species)).toEqual(['Alakazam', 'Tangrowth']);
+    expect(canon[0].nature).toBe('Timid');
+    expect(canon[1].nature).toBe('Sassy');
     expect(canon[0].evs).toEqual({hp: 2, atk: 0, def: 0, spa: 32, spd: 0, spe: 32});
     expect(canon[1].level).toBe(50);
     expect(canon[1].ivs).toEqual({hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31});

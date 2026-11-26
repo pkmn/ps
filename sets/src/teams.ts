@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/parameter-properties */
 import {GenerationNum, ID, PokemonSet} from '@pkmn/types';
 
-import {Data, Sets, _import, _unpack} from './sets';
+import {Data, Sets, _import, _unpack, toID} from './sets';
 
 const CURRENT = 9;
 
@@ -83,7 +83,7 @@ export class Team<S extends Partial<PokemonSet> = Partial<PokemonSet>> {
     for (const s of team) {
       const set = Sets.canonicalize(s, data);
       if (lead || data.gen >= 5) {
-        rest.push([set.species as ID, set]);
+        rest.push([toID(set.species), set]);
       } else {
         lead = set;
       }

@@ -362,14 +362,15 @@ export const Sets = new class {
   canonicalize(s: Partial<PokemonSet>, data: Data) {
     const champions = !!data.modid?.startsWith('champions');
     let species = data.species.get(s.species!)!;
-    s.species = toID(
+    const canonicalSpecies =
       typeof species.battleOnly === 'string' && species.battleOnly !== 'Greninja-Bond'
         ? species.battleOnly
         : species.battleOnly
           ? species.baseSpecies
-          : species.name
-    );
-    species = data.species.get(s.species)!;
+          : species.name;
+    species = data.species.get(canonicalSpecies)!;
+    s.species = species.name;
+    const speciesID = toID(species.name);
     s.name = undefined;
 
     s.item = data.gen >= 2 && s.item ? toID(s.item) : undefined;
@@ -390,8 +391,8 @@ export const Sets = new class {
       if (data.gen < 3) s.ivs.hp = toIV(getHPDV(s.ivs));
     }
 
-    const nature = data.gen < 3 ? undefined : data.natures.get(s.nature || 'serious');
-    s.nature = nature && toID(nature.name);
+    const nature = data.gen < 3 ? undefined : data.natures.get(s.nature || 'Serious');
+    s.nature = nature?.name;
 
     let hpType = s.hpType as HPTypeName | undefined;
     let happiness = '';
@@ -400,8 +401,8 @@ export const Sets = new class {
     for (const move of s.moves!) {
       let id = toID(move);
       if (
-        (s.species === 'zacian' && id === 'behemothblade') ||
-        (s.species === 'zamazenta' && id === 'behemothbash')
+        (speciesID === 'zacian' && id === 'behemothblade') ||
+        (speciesID === 'zamazenta' && id === 'behemothbash')
       ) {
         id = 'ironhead' as ID;
       } else if (id === 'return' || id === 'frustration') {
@@ -447,7 +448,7 @@ export const Sets = new class {
       }
     }
 
-    if (data.gen === 2 && s.species === 'marowak' && s.item === 'thickclub' &&
+    if (data.gen === 2 && speciesID === 'marowak' && s.item === 'thickclub' &&
       swordsdance && s.level === 100) {
       const iv = Math.floor(s.ivs.atk / 2) * 2;
       while (s.evs.atk > 0 && 2 * 80 + iv + Math.floor(s.evs.atk / 4) + 5 > 255) {

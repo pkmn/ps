@@ -150,6 +150,10 @@ const SPECIES: {[id: string]: {name: string; baseStats: StatsTable}} = {
     name: 'Metagross-Mega',
     baseStats: {hp: 80, atk: 145, def: 150, spa: 105, spd: 110, spe: 110},
   },
+  sinistchamasterpiece: {
+    name: 'Sinistcha-Masterpiece',
+    baseStats: {hp: 71, atk: 60, def: 106, spa: 121, spd: 80, spe: 70},
+  },
   snorlax: {
     name: 'Snorlax',
     baseStats: {hp: 160, atk: 110, def: 65, spa: 65, spd: 110, spe: 30},
@@ -209,7 +213,7 @@ for (let gen = 1; gen <= 9; gen++) {
             minus: 'spe' as Exclude<StatID, 'hp'>,
           };
         }
-        return {name};
+        return {name: id.charAt(0).toUpperCase() + id.slice(1)};
       },
     },
     forGen(g: number) {

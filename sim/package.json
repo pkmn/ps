@@ -32,7 +32,7 @@
     "build"
   ],
   "dependencies": {
-    "@pkmn/sets": "^6.0.0",
+    "@pkmn/sets": "^8.0.0",
     "@pkmn/streams": "^1.1.0",
     "ts-chacha20": "^1.2.0"
   },
