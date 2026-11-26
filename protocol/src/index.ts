@@ -1264,7 +1264,7 @@ export namespace Protocol {
      * Pokémon. (For example: 'move: Spectral Thief').
      */
     '|-clearpositiveboost|':
-    readonly ['-clearpositiveboost', PokemonIdent, PokemonIdent, EffectName];
+      readonly ['-clearpositiveboost', PokemonIdent, PokemonIdent, EffectName];
     /**
      * `|-clearnegativeboost|POKEMON`
      *
