@@ -154,6 +154,28 @@ describe('Pokemon', () => {
 
   it.todo('#rememberMove');
   it.todo('#useMove');
+
+  it('#useMove (Pressure)', () => {
+    const battle = new Battle(gens);
+    const add = (line: string) => {
+      const {args, kwArgs} = Protocol.parseBattleLine(line);
+      battle.add(args, kwArgs);
+    };
+    add('|gen|9');
+    add('|switch|p1a: Corviknight|Corviknight, L80|100/100');
+    add('|switch|p2a: Houndstone|Houndstone, L86|100/100');
+    const houndstone = battle.p2.active[0]!;
+
+    // Pressure not yet revealed: 1 PP
+    add('|move|p2a: Houndstone|Poltergeist|p1a: Corviknight');
+    expect(houndstone.moveSlots[0].ppUsed).toBe(1);
+
+    // Pressure revealed: 2 PP
+    add('|-ability|p1a: Corviknight|Pressure');
+    add('|move|p2a: Houndstone|Poltergeist|p1a: Corviknight');
+    expect(houndstone.moveSlots[0].ppUsed).toBe(3);
+  });
+
   it.todo('#cantUseMove');
 
   it('#abilities', () => {
