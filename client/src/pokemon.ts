@@ -549,7 +549,7 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
       const abilities =
         Object.values(this.side.battle.gen.species.get(foe.speciesForme)!.abilities);
       const canHavePressure = this.side.battle.gen.num === 3 && abilities.includes('Pressure');
-      if (foe.effectiveAbility() === 'Pressure' || (canHavePressure && abilities.length === 1)) {
+      if (foe.effectiveAbility() === 'pressure' || (canHavePressure && abilities.length === 1)) {
         if (typeof pp === 'number') {
           pp += 1;
         } else {
