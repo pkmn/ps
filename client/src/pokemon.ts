@@ -43,9 +43,10 @@ type MoveSlot = {
 
 export type ItemEffect =
    'found' | 'frisked' | 'knocked off' | 'stolen' |
-   'harvested' | 'bestowed' | 'tricked' | 'disturbed';
+   'harvested' | 'bestowed' | 'tricked' | 'disturbed' | 'shared';
 export type LastItemEffect =
-   'eaten' | 'flung' | 'knocked off' | 'stolen' | 'consumed' | 'incinerated' | 'popped' | 'held up';
+   'eaten' | 'flung' | 'knocked off' | 'stolen' | 'consumed' |
+   'incinerated' | 'popped' | 'held up' | 'given away';
 export type CopySource = 'batonpass' | 'illusion' | 'shedtail';
 export type PPState = number | [number, number];
 
@@ -288,7 +289,7 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
   }
 
   hasItem() {
-    return this.name ? !!this.item : this.teamPreviewItem;
+    return !!(this.item || this.teamPreviewItem);
   }
 
   isActive() {

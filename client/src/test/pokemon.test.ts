@@ -206,6 +206,19 @@ describe('Pokemon', () => {
     expect(bonsly.baseAbility).toBe('berserk');
   });
 
+  it('#hasItem', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|7');
+    battle.add('|poke|p1|Togedemaru, L50, M|item');
+    expect(battle.p1.team[0].hasItem()).toBe(true);
+
+    battle.add('|switch|p1a: Togedemaru|Togedemaru, L50, M|140/140');
+    expect(battle.p1.active[0]!.hasItem()).toBe(true);
+
+    battle.add('|-enditem|p1a: Togedemaru|Focus Sash');
+    expect(battle.p1.active[0]!.hasItem()).toBe(false);
+  });
+
   it('#weighthg', () => {
     const pokemon = new Pokemon(
       {battle: {gen}} as unknown as Side,

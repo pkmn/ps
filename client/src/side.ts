@@ -122,14 +122,15 @@ export class Side {
   }
 
   addPokemon(details: DetailedPokemon, replaceSlot = -1) {
-    const oldItem = replaceSlot >= 0 ? this.team[replaceSlot]?.item : undefined;
+    const oldPokemon = replaceSlot >= 0 ? this.team[replaceSlot] : undefined;
     const set = replaceSlot >= 0
-      ? this.team[replaceSlot]?.set
+      ? oldPokemon?.set
       : this.sets?.find(s => details.name
         ? (s.name || s.species) === details.name
         : s.species === details.speciesForme);
     const poke = this.provider(this, details, set);
-    if (oldItem) poke.item = oldItem;
+    if (oldPokemon?.item) poke.item = oldPokemon.item;
+    if (oldPokemon?.teamPreviewItem) poke.teamPreviewItem = true;
 
     if (!poke.ability && poke.baseAbility) poke.ability = poke.baseAbility;
     poke.reset();

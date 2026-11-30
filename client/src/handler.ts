@@ -536,6 +536,7 @@ export class Handler implements Protocol.Handler {
         // simulate the removal of the item from the ofpoke
           ofPoke!.item = '';
           ofPoke!.itemEffect = '';
+          ofPoke!.teamPreviewItem = false;
           ofPoke!.lastItem = item.id;
           ofPoke!.lastItemEffect = 'stolen';
           ofPoke!.addVolatile('itemremoved' as ID);
@@ -557,6 +558,7 @@ export class Handler implements Protocol.Handler {
     if (this.battle.gen.num > 4 || fromEffect.id !== 'knockoff') {
       poke.item = '';
       poke.itemEffect = '';
+      poke.teamPreviewItem = false;
       poke.lastItem = item.id;
       poke.lastItemEffect = '';
     }
@@ -838,6 +840,15 @@ export class Handler implements Protocol.Handler {
       case 'poltergeist':
         poke!.item = toID(kwArgs.item);
         poke!.itemEffect = 'disturbed';
+        break;
+      case 'symbiosis':
+        poke!.item = '';
+        poke!.itemEffect = '';
+        poke!.teamPreviewItem = false;
+        poke!.lastItem = toID(kwArgs.item);
+        poke!.lastItemEffect = 'given away';
+        poke2!.item = toID(kwArgs.item);
+        poke2!.itemEffect = 'shared';
         break;
       case 'grudge':
         poke!.rememberMove(kwArgs.move!, Infinity);
