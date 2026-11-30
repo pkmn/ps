@@ -99,6 +99,23 @@ describe('Battle', () => {
     expect(battle.currentWeather()).toBe('rain');
   });
 
+  it('#upkeep', () => {
+    const battle = new Battle(GENS);
+    battle.add('|gen|9');
+    battle.add('|gametype|doubles');
+    battle.add('|switch|p1a: Pikachu|Pikachu, L50|100/100');
+    battle.add('|switch|p1b: Raichu|Raichu, L50|100/100');
+    battle.add('|-block|p1a: Pikachu|Crafty Shield');
+    battle.add('|faint|p1b: Raichu');
+    battle.add('|drag|p1a: Pichu|Pichu, L50|100/100');
+    expect(battle.p1.lastPokemon?.name).toBe('Pikachu');
+    expect(battle.p1.sideConditions.craftyshield).toBeDefined();
+
+    battle.add('|upkeep');
+    expect(battle.p1.lastPokemon).toBeNull();
+    expect(battle.p1.sideConditions.craftyshield).toBeUndefined();
+  });
+
   it('|-heal|', () => {
     const battle = new Battle(GENS);
     battle.add('|gen|9');

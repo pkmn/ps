@@ -237,8 +237,13 @@ export class Battle {
     }
 
     for (const side of this.sides) {
+      side.lastPokemon = null;
       for (const id in side.sideConditions) {
         const sc = side.sideConditions[id];
+        if (sc.remove) {
+          side.removeSideCondition(id as ID);
+          continue;
+        }
         if (sc.minDuration) sc.minDuration--;
         if (sc.maxDuration) sc.maxDuration--;
       }
