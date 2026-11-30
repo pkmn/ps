@@ -247,9 +247,9 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
     return Math.max(1, this.species.weighthg - autotomizeFactor);
   }
 
-  get types() {
+  private getTypes(preterastallized = false) {
     let types: [TypeName] | [TypeName, TypeName];
-    if (this.isTerastallized && this.teraType !== 'Stellar') {
+    if (!preterastallized && this.isTerastallized && this.teraType !== 'Stellar') {
       types = [this.teraType!];
     } else if (this.volatiles.typechange) {
       types =
@@ -258,6 +258,10 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
       types = this.species.types;
     }
     return this.actualTypes(types);
+  }
+
+  get types() {
+    return this.getTypes();
   }
 
   actualTypes(types: [TypeName] | [TypeName, TypeName]) {
@@ -618,8 +622,7 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
   }
 
   copyTypesFrom(pokemon: Pokemon, preterastallized = false) {
-    const apparentType =
-      (preterastallized ? pokemon.actualTypes(pokemon.species.types) : pokemon.types).join('/');
+    const apparentType = pokemon.getTypes(preterastallized).join('/');
     this.addVolatile('typechange' as ID, {apparentType});
     if (pokemon.addedType) {
       this.addVolatile('typeadd' as ID, {type: pokemon.addedType});

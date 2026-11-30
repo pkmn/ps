@@ -263,6 +263,11 @@ describe('Pokemon', () => {
     copy.copyTypesFrom(pokemon);
     expect(copy.types).toEqual(['Dragon', 'Fire']);
     expect(copy.addedType).toBe('Grass');
+
+    pokemon.terastallized = 'Steel';
+    expect(pokemon.types).toEqual(['Steel']);
+    copy.copyTypesFrom(pokemon, true);
+    expect(copy.types).toEqual(['Dragon', 'Fire']);
   });
 
   it.todo('#isGrounded');
