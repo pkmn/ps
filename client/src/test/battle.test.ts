@@ -99,6 +99,15 @@ describe('Battle', () => {
     expect(battle.currentWeather()).toBe('rain');
   });
 
+  it('|-heal|', () => {
+    const battle = new Battle(GENS);
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Blissey|Blissey, L50|50/100');
+    battle.add('|move|p1a: Blissey|Soft-Boiled|p1a: Blissey');
+    battle.add('|-heal|p1a: Blissey|100/100');
+    expect(battle.lastMove).toBe('softboiled');
+  });
+
   it('#reset', () => {
     const battle = new Battle(GENS);
     const field = battle.field;

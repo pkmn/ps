@@ -278,11 +278,11 @@ export class Handler implements Protocol.Handler {
           moveSlot.ppUsed = 0;
         }
       }
+      this.battle.lastMove = 'healing-wish';
+      poke.side.wisher = null;
+      poke.statusState.sleepTurns = 0;
+      poke.statusState.toxicTurns = 0;
     }
-    this.battle.lastMove = 'healing-wish';
-    poke.side.wisher = null;
-    poke.statusState.sleepTurns = 0;
-    poke.statusState.toxicTurns = 0;
   }
 
   '|-sethp|'(args: Args['|-sethp|']) {
