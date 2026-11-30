@@ -3,7 +3,7 @@
 const assert = require('assert').strict;
 
 const client = require('@pkmn/client');
-const {Generations} = require('@pkmn/data');
+const {Generations, toID} = require('@pkmn/data');
 const {Protocol} = require('@pkmn/protocol');
 const {Verifier} = require('@pkmn/protocol/verifier');
 const sim = require('@pkmn/sim');
@@ -41,6 +41,165 @@ const window = global;
 // important because they don't show up in the log, but this can effect the curLineSection (log
 // processing is unfortunately stateful) and result in different output.
 const UNLOGGED = new Set(['upkeep']);
+
+const WEATHERS = {
+  sandstorm: 'sand',
+  sunnyday: 'sun',
+  raindance: 'rain',
+  hail: 'hail',
+  snowscape: 'snow',
+  desolateland: 'harshsunshine',
+  primordialsea: 'heavyrain',
+  deltastream: 'strongwinds',
+};
+
+const TERRAINS = new Set(['electricterrain', 'grassyterrain', 'psychicterrain', 'mistyterrain']);
+
+function verifyBattle(pkmn, ps) {
+  assert.equal(pkmn.gen.num, ps.gen);
+  assert.equal(pkmn.turn, Math.max(0, ps.turn));
+  assert.equal(pkmn.gameType, ps.gameType);
+  assert.equal(pkmn.speciesClause, ps.speciesClause);
+  assert.equal(pkmn.lastMove, ps.lastMove);
+
+  assert.equal(pkmn.field.weatherState.id, WEATHERS[ps.weather] || '');
+  if (ps.weather) {
+    assert.equal(pkmn.field.weatherState.minDuration, ps.weatherMinTimeLeft);
+    assert.equal(pkmn.field.weatherState.maxDuration, ps.weatherTimeLeft);
+  }
+
+  const psPseudo = {};
+  let psTerrain = null;
+  for (const [name, minDuration, maxDuration] of ps.pseudoWeather) {
+    const id = toID(name);
+    if (TERRAINS.has(id)) {
+      psTerrain = {id: id.slice(0, -7), minDuration, maxDuration};
+    } else {
+      psPseudo[id] = {id, minDuration, maxDuration};
+    }
+  }
+  if (psTerrain) {
+    assert.deepStrictEqual(pkmn.field.terrainState, psTerrain);
+  } else {
+    assert.equal(pkmn.field.terrainState.id, '');
+  }
+  assert.deepStrictEqual(pkmn.field.pseudoWeather, psPseudo);
+
+  assert.equal(pkmn.sides.length, ps.sides.length);
+  for (let i = 0; i < pkmn.sides.length; i++) {
+    verifySide(pkmn.sides[i], ps.sides[i]);
+  }
+}
+
+function verifySide(pkmn, ps) {
+  assert.equal(pkmn.name, ps.name);
+  assert.equal(pkmn.id, ps.id);
+  assert.equal(pkmn.totalPokemon, ps.totalPokemon);
+  assert.equal(pkmn.faints, ps.faintCounter);
+
+  const psSC = {};
+  for (const [id, [name, level, minDuration, maxDuration]] of Object.entries(ps.sideConditions)) {
+    psSC[id] = {name, level, minDuration, maxDuration};
+  }
+  const pkmnSC = {};
+  for (const [id, {name, level, minDuration, maxDuration}] of Object.entries(pkmn.sideConditions)) {
+    pkmnSC[id] = {name, level, minDuration, maxDuration};
+  }
+  assert.deepStrictEqual(pkmnSC, psSC);
+
+  assert.deepStrictEqual(
+    pkmn.active.map(p => (p ? p.originalIdent : null)),
+    ps.active.map(p => (p ? p.ident : null))
+  );
+  assert.equal(pkmn.team.length, ps.pokemon.length);
+  for (let i = 0; i < pkmn.team.length; i++) {
+    verifyPokemon(pkmn.team[i], ps.pokemon[i]);
+  }
+}
+
+function verifyPokemon(pkmn, ps) {
+  assert.equal(pkmn.name, ps.name);
+  assert.equal(pkmn.baseSpeciesForme, ps.speciesForme);
+  assert.equal(
+    pkmn.speciesForme,
+    ps.volatiles.formechange ? ps.volatiles.formechange[1] : ps.speciesForme
+  );
+  assert.equal(pkmn.details, ps.details);
+  assert.equal(pkmn.searchid, ps.searchid);
+  assert.equal(pkmn.level, ps.level);
+  assert.equal(pkmn.gender, ps.gender);
+  assert.equal(pkmn.shiny, ps.shiny);
+  assert.equal(pkmn.slot, ps.slot);
+  assert.equal(pkmn.fainted, ps.fainted);
+  if (pkmn.maxhp > 0) {
+    assert.equal(pkmn.hp, ps.hp);
+    assert.equal(pkmn.maxhp, ps.maxhp);
+    assert.equal(pkmn.hpcolor, ps.hpcolor);
+  }
+  assert.equal(pkmn.status || '', ps.status === '???' ? '' : ps.status);
+  assert.deepStrictEqual(pkmn.statusState, ps.statusData);
+
+  const filterBoosts = boosts => {
+    const out = {};
+    for (const [k, v] of Object.entries(boosts)) {
+      if (v) out[k === 'spc' ? 'spa' : k] = v;
+    }
+    return out;
+  };
+  assert.deepStrictEqual(filterBoosts(pkmn.boosts), filterBoosts(ps.boosts));
+
+  assert.equal(pkmn.ability, ps.ability === '(suppressed)' ? '' : toID(ps.ability));
+  assert.equal(pkmn.baseAbility, toID(ps.baseAbility));
+  const psEffectiveAbility = ps.effectiveAbility();
+  assert.equal(
+    pkmn.effectiveAbility(),
+    psEffectiveAbility === '(suppressed)' || psEffectiveAbility === 'As One'
+      ? ''
+      : toID(psEffectiveAbility)
+  );
+
+  if (ps.item === '(exists)' || ps.item === '(mail)') {
+    assert.equal(pkmn.hasItem(), true);
+  } else {
+    assert.equal(pkmn.item, toID(ps.item));
+  }
+  assert.equal(pkmn.itemEffect, ps.itemEffect);
+  assert.equal(pkmn.lastItem, toID(ps.prevItem));
+  assert.equal(pkmn.lastItemEffect, ps.prevItemEffect);
+
+  assert.equal(pkmn.terastallized || '', ps.terastallized);
+  if (pkmn.isActive() && !(pkmn.side.battle.gen.num === 1 && !pkmn.lastMove)) {
+    assert.equal(pkmn.lastMove, ps.lastMove);
+  }
+  assert.equal(pkmn.timesAttacked, ps.timesAttacked);
+
+  assert.deepStrictEqual(
+    pkmn.moveSlots.map(m => [(m.virtual ? '*' : '') + m.name, m.ppUsed]),
+    ps.moveTrack
+  );
+
+  const normalizeVolatile = v => {
+    if (v.startsWith('perish')) return 'perishsong';
+    if (v.startsWith('stockpile')) return 'stockpile';
+    if (v.startsWith('protosynthesis')) return 'protosynthesis';
+    if (v.startsWith('quarkdrive')) return 'quarkdrive';
+    return v;
+  };
+  const psVolatiles = Array.from(new Set([
+    ...Object.keys(ps.volatiles),
+    ...Object.keys(ps.turnstatuses),
+    ...Object.keys(ps.movestatuses),
+  ].map(normalizeVolatile))).sort();
+  assert.deepStrictEqual(Object.keys(pkmn.volatiles).sort(), psVolatiles);
+
+  if (pkmn.speciesForme) {
+    assert.equal(pkmn.isGrounded(), ps.isGrounded());
+    assert.deepStrictEqual(
+      pkmn.addedType ? pkmn.types.concat(pkmn.addedType) : pkmn.types,
+      ps.getTypeList()
+    );
+  }
+}
 
 class Runner {
   constructor(options) {
@@ -128,6 +287,7 @@ class Runner {
       }
 
       assert.deepStrictEqual(pkmn.log, ps.log);
+      if (!pkmn.battle.request) verifyBattle(pkmn.battle, ps.battle);
       pkmn.log = '';
       ps.log = '';
     }
