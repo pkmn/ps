@@ -175,7 +175,7 @@ export class Side {
             if (curPoke.fainted) continue;
             if (this.active.includes(curPoke)) continue;
             if (['Zoroark', 'Zorua'].includes(curPoke.speciesForme) ||
-              curPoke.ability === 'Illusion') {
+              curPoke.ability === 'illusion') {
               illusionFound = curPoke;
               break;
             }

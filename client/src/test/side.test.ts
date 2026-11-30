@@ -37,6 +37,26 @@ describe('Side', () => {
 
   it.todo('#addPokemon');
 
+  it('#addPokemon (Illusion)', () => {
+    const side = new Side({gen: {num: 9}, speciesClause: true} as Battle, 0);
+    const other = side.addPokemon(
+      {speciesForme: 'Pikachu', searchid: 'p1: Pikachu|Pikachu'} as DetailedPokemon
+    );
+    const illusion = side.addPokemon(
+      {speciesForme: 'Mew', searchid: 'p1: Mew|Mew'} as DetailedPokemon
+    );
+    illusion.ability = 'illusion' as ID;
+    const disguise = side.addPokemon(
+      {speciesForme: 'Gengar', searchid: 'p1: Gengar|Gengar'} as DetailedPokemon
+    );
+    disguise.fainted = true;
+
+    side.addPokemon({speciesForme: 'Gengar', searchid: 'p1: Gengar|Gengar'} as DetailedPokemon);
+
+    expect(other.fainted).toBe(false);
+    expect(illusion.fainted).toBe(true);
+  });
+
   it('#switchIn', () => {
     const side = new Side({gen: {num: 8}} as Battle, 0);
     let pokemon = side.addPokemon({} as DetailedPokemon);
