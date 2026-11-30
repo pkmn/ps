@@ -175,16 +175,35 @@ describe('Pokemon', () => {
   it.todo('#cantUseMove');
 
   it('#abilities', () => {
+    const battle = new Battle(gens);
     const pokemon =
-      new Pokemon({battle: new Battle(gens)} as unknown as Side, {} as DetailedPokemon);
+      new Pokemon({battle} as unknown as Side, {} as DetailedPokemon);
     pokemon.activateAbility({kind: 'Move', name: 'Tackle'});
     expect(pokemon.ability).not.toBe('tackle');
     pokemon.activateAbility({kind: 'Ability', name: 'Pressure'});
     expect(pokemon.ability).toBe('pressure');
     expect(pokemon.baseAbility).toBe('pressure');
+    expect(pokemon.effectiveAbility()).toBe('pressure');
     pokemon.activateAbility('Magic Guard', true);
     expect(pokemon.ability).toBe('magicguard');
     expect(pokemon.baseAbility).toBe('pressure');
+
+    // Gastro Acid (|-endability|) suppresses effectiveAbility without falling back to baseAbility
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Avalugg|Avalugg, L80|200/200');
+    battle.add('|-ability|p1a: Avalugg|Sand Spit');
+    battle.add('|-endability|p1a: Avalugg');
+    const avalugg = battle.p1.active[0]!;
+    expect(avalugg.ability).toBe('');
+    expect(avalugg.baseAbility).toBe('sandspit');
+    expect(avalugg.effectiveAbility()).toBe('');
+
+    // |-ability| with oldAbility and no [of] preserves baseAbility
+    battle.add('|switch|p2a: Bonsly|Bonsly, L80|200/200');
+    battle.add('|-ability|p2a: Bonsly|Wonder Skin|Berserk|[from] move: Doodle');
+    const bonsly = battle.p2.active[0]!;
+    expect(bonsly.ability).toBe('wonderskin');
+    expect(bonsly.baseAbility).toBe('berserk');
   });
 
   it('#weighthg', () => {

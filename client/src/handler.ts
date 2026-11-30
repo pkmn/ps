@@ -609,10 +609,10 @@ export class Handler implements Protocol.Handler {
 
     if (kwArgs.silent) return; // do nothing
 
-    if (oldAbility.id && ofPoke) {
+    if (oldAbility.id) {
       poke.activateAbility(oldAbility.name);
       poke.activateAbility(ability.name, true);
-      ofPoke.rememberAbility(ability.name);
+      ofPoke?.rememberAbility(ability.name);
       return;
     }
 

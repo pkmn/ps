@@ -598,10 +598,15 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
   }
 
   effectiveAbility() {
-    if (this.fainted || this.volatiles['gastroacid']) return '' as ID;
-    const ability = this.side.battle.gen.abilities.get(this.ability || this.baseAbility || '');
-    if (this.side.battle.ngasActive() && !ability?.flags.cantsuppress) return '' as ID;
-    return ability?.id || '';
+    if (this.fainted) return '' as ID;
+    const ability = this.side.battle.gen.abilities.get(this.ability);
+    if (!ability) return '' as ID;
+    if (this.volatiles['transform'] && ability.flags.notransform) return '' as ID;
+    if (!ability.flags.cantsuppress &&
+      (this.side.battle.ngasActive() || this.volatiles['gastroacid'])) {
+      return '' as ID;
+    }
+    return ability.id;
   }
 
   rememberAbility(ability: string, isNotBase?: boolean) {
