@@ -172,6 +172,23 @@ describe('Pokemon', () => {
     expect(houndstone.moveSlots[0].ppUsed).toBe(3);
   });
 
+  it('#useMove (Z-Move)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|7');
+    battle.add('|switch|p1a: Rapidash|Rapidash, L99, F|303/303');
+    battle.add('|switch|p2a: Alomomola|Alomomola, L57, M|260/260');
+    const rapidash = battle.p1.active[0]!;
+
+    battle.add('|-zpower|p1a: Rapidash');
+    battle.add('|move|p1a: Rapidash|Acid Downpour|p2a: Alomomola|[zeffect]');
+    expect(rapidash.item).toBe('poisoniumz');
+
+    // Without preceding |-zpower|, a Z-move directly in a custom moveset should not overwrite item
+    battle.add('|move|p1a: Rapidash|Breakneck Blitz|p2a: Alomomola');
+    expect(rapidash.item).toBe('poisoniumz');
+    expect(rapidash.moveSlots.map(m => m.name)).toEqual(['Acid Downpour', 'Breakneck Blitz']);
+  });
+
   it.todo('#cantUseMove');
 
   it('#abilities', () => {

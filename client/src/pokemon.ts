@@ -471,7 +471,8 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
   useMove(
     move: Partial<Move> & NA,
     target: Pokemon | null,
-    from?: EffectName | MoveName
+    from?: EffectName | MoveName,
+    zPower = false
   ) {
     const fromeffect = this.side.battle.get('conditions', from);
     this.activateAbility(fromeffect);
@@ -488,9 +489,6 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
     if (!fromeffect.id || callerMoveForPressure || fromeffect.id === 'pursuit') {
       let moveName = move.name;
       if (!callerMoveForPressure) {
-        // const previousLine = this.stepQueue[this.currentStep - 1];
-        // const zPower = previousLine.startsWith('|-zpower');
-        const zPower = true; // BUG
         if (move.isZ && zPower) {
           const isZ = move.isZ as ID;
           this.item = isZ;

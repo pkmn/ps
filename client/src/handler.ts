@@ -15,6 +15,7 @@ const CONSUMED: LastItemEffect[] = ['eaten', 'popped', 'consumed', 'held up'];
 export class Handler implements Protocol.Handler {
   readonly battle: Battle;
   readonly player: ID | null;
+  zPower = false;
 
   constructor(battle: Battle, player: ID | null = null) {
     this.battle = battle;
@@ -217,7 +218,7 @@ export class Handler implements Protocol.Handler {
     const move = this.battle.get('moves', args[2]) as Partial<Move> & NA;
     const poke2 = this.battle.getPokemon(args[3]);
     this.battle.checkActive(poke);
-    poke.useMove(move, poke2, kwArgs.from as Protocol.EffectName | MoveName);
+    poke.useMove(move, poke2, kwArgs.from as Protocol.EffectName | MoveName, this.zPower);
   }
 
   '|cant|'(args: Args['|cant|']) {

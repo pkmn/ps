@@ -99,8 +99,8 @@ export class Battle {
     const {args, kwArgs} =
       typeof a === 'string' ? Protocol.parseBattleLine(a) : {args: a, kwArgs: b};
     const key = Protocol.key(args);
-    if (!key) return;
-    if (key in this.handler) (this.handler as any)[key](args, kwArgs);
+    if (key && key in this.handler) (this.handler as any)[key](args, kwArgs);
+    this.handler.zPower = args[0] === '-zpower';
   }
 
   update(request: Protocol.Request) {
@@ -523,6 +523,7 @@ export class Battle {
     this.turn = 0;
     this.field.reset();
     this.lastMove = '';
+    this.handler.zPower = false;
   }
 
   destroy() {
