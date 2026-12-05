@@ -2,13 +2,6 @@
 
 export const Formats = [
   {
-    name: '[Gen 9 Champions] BSS Reg M-B',
-    mod: 'championsregmb',
-    searchShow: false,
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules', 'VGC Timer' ]
-  },
-  {
     name: '[Gen 9 Champions] VGC 2026 Reg M-B',
     mod: 'championsregmb',
     gameType: 'doubles',

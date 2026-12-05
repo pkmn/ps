@@ -368,7 +368,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     name: '[Gen 9] ZU',
     mod: 'gen9',
     ruleset: [ '[Gen 9] PU' ],
-    banlist: [ 'PU', 'ZUBL', 'Heat Rock' ]
+    banlist: [ 'PU', 'ZUBL', 'Unburden', 'Heat Rock' ]
   },
   {
     name: '[Gen 9] Free-For-All',
@@ -421,8 +421,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Mienfoo',         'Mudbray',
       'Sandshrew-Alola', 'Tinkatink',
       'Toedscool',       'Deerling',
-      'Minccino',        'Wingull',
-      'Light Clay'
+      'Minccino',        'Stunky',
+      'Wingull',         'Light Clay'
     ]
   },
   {
@@ -453,43 +453,71 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 9] National Dex Monotype Ubers',
+    name: '[Gen 9] National Dex Ubers UU',
     mod: 'gen9',
-    ruleset: [
-      'Standard NatDex',
-      'Same Type Clause',
-      'Terastal Clause',
-      '!Evasion Clause',
-      'Evasion Moves Clause',
-      'Evasion Abilities Clause',
-      'Mega Rayquaza Clause',
-      'Dynamax Clause'
-    ],
+    ruleset: [ '[Gen 9] National Dex Ubers' ],
     banlist: [
-      'Calyrex-Shadow',   'Gengar-Mega',
-      'Groudon-Primal',   'Koraidon',
-      'Miraidon',         'Marshadow',
-      'Necrozma-Ultra',   'Rayquaza-Mega',
-      'Xerneas',          'Zacian-Crowned',
-      'Zygarde-Complete', 'Moody',
-      'Power Construct',  'Focus Band',
-      "King's Rock",      'Quick Claw',
-      'Ultranecrozium Z', 'Assist',
-      'Baton Pass'
+      'Alomomola',       'Arceus-Normal',   'Arceus-Dark',
+      'Arceus-Ground',   'Calyrex-Ice',     'Deoxys-Attack',
+      'Deoxys-Speed',    'Ditto',           'Dondozo',
+      'Eternatus',       'Giratina-Origin', 'Groudon-Primal',
+      'Ho-Oh',           'Kyogre-Primal',   'Lunala',
+      'Marshadow',       'Mewtwo-Mega-Y',   'Necrozma-Dusk-Mane',
+      'Necrozma-Ultra',  'Salamence-Mega',  'Smeargle',
+      'Yveltal',         'Zacian-Crowned',  'Zygarde-50%',
+      'Arceus-Dragon',   'Arceus-Fairy',    'Arceus-Fire',
+      'Arceus-Flying',   'Arceus-Ghost',    'Arceus-Water',
+      'Blaziken-Mega',   'Chi-Yu',          'Chien-Pao',
+      'Dracovish',       'Flutter Mane',    'Groudon',
+      'Kyogre',          'Kyurem-Black',    'Rayquaza',
+      'Shaymin-Sky',     'Zacian',          'Zekrom',
+      'Power Construct', 'Light Clay',      'Ultranecrozium Z',
+      'Last Respects'
     ]
   },
   {
-    name: '[Gen 4] UU',
-    mod: 'gen4',
-    ruleset: [ '[Gen 4] OU', '!Baton Pass Stat Trap Clause', '!Freeze Clause Mod' ],
-    banlist: [ 'OU', 'UUBL', 'Baton Pass' ],
-    unbanlist: [ 'Arena Trap', 'Snow Cloak', 'Quick Claw', 'Swagger' ]
+    name: '[Gen 5] UU',
+    mod: 'gen5',
+    ruleset: [ 'Standard', 'Evasion Abilities Clause', 'Sleep Clause Mod' ],
+    banlist: [
+      'Uber',
+      'OU',
+      'UUBL',
+      'Arena Trap',
+      'Drought',
+      'Sand Stream',
+      'Snow Warning',
+      'Prankster + Assist',
+      'Prankster + Copycat',
+      'Baton Pass',
+      'Swagger'
+    ]
   },
   {
-    name: '[Gen 8 BDSP] Battle Festival Doubles',
-    mod: 'gen8bdsp',
+    name: '[Gen 1] SU',
+    mod: 'gen1',
+    ruleset: [ '[Gen 1] ZU' ],
+    banlist: [
+      'Butterfree',  'Dragonair',
+      'Drowzee',     'Flareon',
+      'Kingler',     'Machamp',
+      'Muk',         'Nidoqueen',
+      'Omanyte',     'Onix',
+      'Parasect',    'Sandslash',
+      'Slowpoke',    'Tentacool',
+      'Vileplume',   'Weezing',
+      'Wigglytuff',  'Flash',
+      'Sand Attack', 'Smokescreen'
+    ]
+  },
+  {
+    name: '[Gen 6] VGC 2016',
+    mod: 'gen6',
     gameType: 'doubles',
-    ruleset: [ 'Flat Rules', 'Min Source Gen = 8' ]
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', 'Min Source Gen = 6', 'Limit Two Restricted' ],
+    restricted: [ 'Restricted Legendary' ],
+    banlist: [ 'Soul Dew' ]
   },
   {
     name: '[Gen 9] Balanced Hackmons',
@@ -508,24 +536,25 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Terastal Clause'
     ],
     banlist: [
-      'Calyrex-Shadow',   'Deoxys-Attack',  'Gengar-Mega',
-      'Mewtwo-Mega-X',    'Mewtwo-Mega-Y',  'Rayquaza-Mega',
-      'Regigigas',        'Shedinja',       'Slaking',
-      'Arena Trap',       'Contrary',       'Gorilla Tactics',
-      'Hadron Engine',    'Huge Power',     'Illusion',
-      'Innards Out',      'Libero',         'Liquid Ooze',
-      'Magnet Pull',      'Moody',          'Neutralizing Gas',
-      'Orichalcum Pulse', 'Parental Bond',  'Poison Heal',
-      'Protean',          'Pure Power',     'Shadow Tag',
-      'Stakeout',         'Water Bubble',   'Wonder Guard',
-      "King's Rock",      'Razor Fang',     'Baton Pass',
-      'Belly Drum',       'Ceaseless Edge', 'Clangorous Soul',
-      'Dire Claw',        'Electro Shot',   'Fillet Away',
-      'Imprison',         'Last Respects',  'Lumina Crash',
-      'No Retreat',       'Photon Geyser',  'Power Trip',
-      'Quiver Dance',     'Rage Fist',      'Revival Blessing',
-      'Shed Tail',        'Sleep Talk',     'Substitute',
-      'Shell Smash',      'Tail Glow',      'V-create'
+      'Calyrex-Shadow',   'Deoxys-Attack',    'Diancie-Mega',
+      'Gengar-Mega',      'Mewtwo-Mega-X',    'Mewtwo-Mega-Y',
+      'Rayquaza-Mega',    'Regigigas',        'Shedinja',
+      'Slaking',          'Arena Trap',       'Contrary',
+      'Gorilla Tactics',  'Hadron Engine',    'Huge Power',
+      'Illusion',         'Innards Out',      'Libero',
+      'Liquid Ooze',      'Magnet Pull',      'Moody',
+      'Neutralizing Gas', 'Orichalcum Pulse', 'Parental Bond',
+      'Poison Heal',      'Protean',          'Pure Power',
+      'Shadow Tag',       'Stakeout',         'Water Bubble',
+      'Wonder Guard',     "King's Rock",      'Razor Fang',
+      'Baton Pass',       'Belly Drum',       'Ceaseless Edge',
+      'Clangorous Soul',  'Dire Claw',        'Electro Shot',
+      'Fillet Away',      'Imprison',         'Last Respects',
+      'Lumina Crash',     'No Retreat',       'Photon Geyser',
+      'Power Trip',       'Quiver Dance',     'Rage Fist',
+      'Revival Blessing', 'Shed Tail',        'Sleep Talk',
+      'Substitute',       'Shell Smash',      'Tail Glow',
+      'V-create'
     ]
   },
   {
@@ -801,29 +830,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Dynamax Clause'
     ],
     banlist: [ 'ND AG', 'Ultranecrozium Z', 'Moody', 'Shadow Tag', 'Baton Pass' ]
-  },
-  {
-    name: '[Gen 9] National Dex Ubers UU',
-    mod: 'gen9',
-    ruleset: [ '[Gen 9] National Dex Ubers' ],
-    banlist: [
-      'Alomomola',       'Arceus-Normal',   'Arceus-Dark',
-      'Arceus-Ground',   'Calyrex-Ice',     'Deoxys-Attack',
-      'Deoxys-Speed',    'Ditto',           'Dondozo',
-      'Eternatus',       'Giratina-Origin', 'Groudon-Primal',
-      'Ho-Oh',           'Kyogre-Primal',   'Lunala',
-      'Marshadow',       'Mewtwo-Mega-Y',   'Necrozma-Dusk-Mane',
-      'Necrozma-Ultra',  'Salamence-Mega',  'Smeargle',
-      'Yveltal',         'Zacian-Crowned',  'Zygarde-50%',
-      'Arceus-Dragon',   'Arceus-Fairy',    'Arceus-Fire',
-      'Arceus-Flying',   'Arceus-Ghost',    'Arceus-Water',
-      'Blaziken-Mega',   'Chi-Yu',          'Chien-Pao',
-      'Dracovish',       'Flutter Mane',    'Groudon',
-      'Kyogre',          'Kyurem-Black',    'Rayquaza',
-      'Shaymin-Sky',     'Zacian',          'Zekrom',
-      'Power Construct', 'Light Clay',      'Ultranecrozium Z',
-      'Last Respects'
-    ]
   },
   {
     name: '[Gen 8] National Dex UU',
@@ -1542,6 +1548,12 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     banlist: [ 'DUber', 'Dark Void' ]
   },
   {
+    name: '[Gen 8 BDSP] Battle Festival Doubles',
+    mod: 'gen8bdsp',
+    gameType: 'doubles',
+    ruleset: [ 'Flat Rules', 'Min Source Gen = 8' ]
+  },
+  {
     name: '[Gen 8] Doubles Custom Game',
     mod: 'gen8',
     gameType: 'doubles',
@@ -1889,15 +1901,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 6] VGC 2016',
-    mod: 'gen6',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules', 'Min Source Gen = 6', 'Limit Two Restricted' ],
-    restricted: [ 'Restricted Legendary' ],
-    banlist: [ 'Soul Dew' ]
-  },
-  {
     name: '[Gen 6] VGC 2015',
     mod: 'gen6',
     gameType: 'doubles',
@@ -1956,24 +1959,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   { name: '[Gen 5] Ubers', mod: 'gen5', ruleset: [ 'Standard', 'Sleep Clause Mod' ] },
-  {
-    name: '[Gen 5] UU',
-    mod: 'gen5',
-    ruleset: [ 'Standard', 'Evasion Abilities Clause', 'Sleep Clause Mod' ],
-    banlist: [
-      'Uber',
-      'OU',
-      'UUBL',
-      'Arena Trap',
-      'Drought',
-      'Sand Stream',
-      'Snow Warning',
-      'Prankster + Assist',
-      'Prankster + Copycat',
-      'Baton Pass',
-      'Swagger'
-    ]
-  },
   {
     name: '[Gen 5] RU',
     mod: 'gen5',
@@ -2112,6 +2097,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ruleset: [ 'Team Preview', 'Cancel Mod' ]
   },
   { name: '[Gen 4] Ubers', mod: 'gen4', ruleset: [ 'Standard' ], banlist: [ 'AG' ] },
+  {
+    name: '[Gen 4] UU',
+    mod: 'gen4',
+    ruleset: [ '[Gen 4] OU', '!Baton Pass Stat Trap Clause', '!Freeze Clause Mod' ],
+    banlist: [ 'OU', 'UUBL', 'Baton Pass' ],
+    unbanlist: [ 'Arena Trap', 'Snow Cloak', 'Quick Claw', 'Swagger' ]
+  },
   {
     name: '[Gen 4] NU',
     mod: 'gen4',

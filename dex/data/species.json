@@ -15353,7 +15353,7 @@
         "spd": 141,
         "spe": 67
       },
-      "abilities": {"0": "Flash Fire", "H": "Flame Body"},
+      "abilities": {"0": "Water Compaction"},
       "weightkg": 570,
       "tags": ["Sub-Legendary"],
       "eggGroups": ["Undiscovered"],
@@ -28855,7 +28855,7 @@
         "spd": 125,
         "spe": 92
       },
-      "abilities": {"0": "Commander", "H": "Storm Drain"},
+      "abilities": {"0": "Special Order"},
       "weightkg": 24,
       "eggGroups": ["Water 2"],
       "requiredItem": "Tatsugirinite",
@@ -28875,7 +28875,7 @@
         "spd": 125,
         "spe": 92
       },
-      "abilities": {"0": "Commander", "H": "Storm Drain"},
+      "abilities": {"0": "Special Order"},
       "weightkg": 24,
       "eggGroups": ["Water 2"],
       "requiredItem": "Tatsugirinite",
@@ -28895,7 +28895,7 @@
         "spd": 125,
         "spe": 92
       },
-      "abilities": {"0": "Commander", "H": "Storm Drain"},
+      "abilities": {"0": "Special Order"},
       "weightkg": 24,
       "eggGroups": ["Water 2"],
       "requiredItem": "Tatsugirinite",

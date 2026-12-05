@@ -656,14 +656,16 @@ class Handler implements Required<Protocol.Handler<boolean>> {
       (this.gen && (this.gen.num === 1 || this.gen.num === 2) && BINDING.includes(args[2])))) {
       return false;
     }
+    const verifyFromMove = (from: string) => verifyMoveName(
+      (from.startsWith('move: ') ? from.slice(6) : from) as Protocol.MoveName, this.gen
+    );
     switch (this.gen?.num || 0) {
       case 1: case 2: {
         return args.length === 4 &&
           (args[3] === '' || (args[3] !== 'null' && verifyPokemonIdent(args[3]))) &&
           verifyKWArgs(kwArgs, ['miss', 'still', 'from'], this.gen) &&
           (!kwArgs.from || ((this.gen?.num === 1 && BINDING.includes(kwArgs.from)) ||
-            (this.gen?.num === 2 && kwArgs.from === 'move: Pursuit') ||
-            verifyMoveName(kwArgs.from as Protocol.MoveName, this.gen)));
+            verifyFromMove(kwArgs.from)));
       }
       case 3: {
         return args.length === 4 &&
@@ -671,8 +673,7 @@ class Handler implements Required<Protocol.Handler<boolean>> {
             ? ['Helping Hand'].includes(args[2])
             : verifyPokemonIdent(args[3]))) &&
           verifyKWArgs(kwArgs, ['miss', 'still', 'from', 'notarget', 'spread'], this.gen) &&
-          (!kwArgs.from || kwArgs.from === 'lockedmove' || kwArgs.from === 'move: Pursuit' ||
-            verifyMoveName(kwArgs.from as Protocol.MoveName, this.gen));
+          (!kwArgs.from || kwArgs.from === 'lockedmove' || verifyFromMove(kwArgs.from));
       }
       case 4: {
         // BUG: Quick Claw in Gen 4 should not set sourceEffect (missing from battle-actions.ts:452)

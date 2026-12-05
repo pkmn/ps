@@ -36,6 +36,7 @@ export const Formats = [
   {
     name: '[Gen 9 Champions] UU',
     mod: 'champions',
+    searchShow: false,
     ruleset: [ '[Gen 9 Champions] OU' ],
     banlist: [ 'OU', 'UUBL', 'Drought' ]
   },
@@ -43,15 +44,35 @@ export const Formats = [
     name: '[Gen 9 Champions] Doubles',
     mod: 'champions',
     gameType: 'doubles',
-    searchShow: false,
-    ruleset: [ 'Standard Doubles' ],
+    ruleset: [ 'Standard Doubles', 'Evasion Abilities Clause' ],
     banlist: [ 'DUber' ]
+  },
+  {
+    name: '[Gen 9 Champions] BSS Reg M-D',
+    mod: 'champions',
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', 'VGC Timer' ]
   },
   {
     name: '[Gen 9 Champions] BSS Reg M-C',
     mod: 'champions',
+    searchShow: false,
     bestOfDefault: true,
-    ruleset: [ 'Flat Rules', 'VGC Timer' ]
+    ruleset: [ 'Flat Rules', 'VGC Timer' ],
+    banlist: [
+      'Cobalion',       'Cryogonal',    'Dondozo',
+      'Flamigo',        'Flygon',       'Grafaiai',
+      'Greninja-Bond',  'Grumpig',      'Heatran',
+      'Kecleon',        'Latias',       'Latios',
+      'Porygon-Z',      'Regice',       'Regidrago',
+      'Regieleki',      'Regigigas',    'Regirock',
+      'Registeel',      'Seviper',      'Tatsugiri',
+      'Terrakion',      'Virizion',     'Zangoose',
+      'Adrenaline Orb', 'Assault Vest', 'Choice Band',
+      'Choice Specs',   'Flame Orb',    'Heatranite',
+      'Latiasite',      'Latiosite',    'Mirror Herb',
+      'Tatsugirinite',  'Toxic Orb',    'Weakness Policy'
+    ]
   },
   {
     name: '[Gen 9 Champions] Random Doubles Battle',
@@ -69,17 +90,67 @@ export const Formats = [
     ]
   },
   {
-    name: '[Gen 9 Champions] VGC 2026 Reg M-C',
+    name: '[Gen 9 Champions] VGC 2026 Reg M-D',
     mod: 'champions',
     gameType: 'doubles',
     bestOfDefault: true,
     ruleset: [ 'Flat Rules', 'VGC Timer', 'Open Team Sheets' ]
   },
   {
-    name: '[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)',
+    name: '[Gen 9 Champions] VGC 2026 Reg M-D (Bo3)',
     mod: 'champions',
     gameType: 'doubles',
     ruleset: [ 'Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3' ]
+  },
+  {
+    name: '[Gen 9 Champions] VGC 2026 Reg M-C',
+    mod: 'champions',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', 'VGC Timer', 'Open Team Sheets' ],
+    banlist: [
+      'Cobalion',       'Cryogonal',    'Dondozo',
+      'Flamigo',        'Flygon',       'Grafaiai',
+      'Greninja-Bond',  'Grumpig',      'Heatran',
+      'Kecleon',        'Latias',       'Latios',
+      'Porygon-Z',      'Regice',       'Regidrago',
+      'Regieleki',      'Regigigas',    'Regirock',
+      'Registeel',      'Seviper',      'Tatsugiri',
+      'Terrakion',      'Virizion',     'Zangoose',
+      'Adrenaline Orb', 'Assault Vest', 'Choice Band',
+      'Choice Specs',   'Flame Orb',    'Heatranite',
+      'Latiasite',      'Latiosite',    'Mirror Herb',
+      'Tatsugirinite',  'Toxic Orb',    'Weakness Policy'
+    ]
+  },
+  {
+    name: '[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)',
+    mod: 'champions',
+    gameType: 'doubles',
+    ruleset: [ 'Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3' ],
+    banlist: [
+      'Cobalion',       'Cryogonal',    'Dondozo',
+      'Flamigo',        'Flygon',       'Grafaiai',
+      'Greninja-Bond',  'Grumpig',      'Heatran',
+      'Kecleon',        'Latias',       'Latios',
+      'Porygon-Z',      'Regice',       'Regidrago',
+      'Regieleki',      'Regigigas',    'Regirock',
+      'Registeel',      'Seviper',      'Tatsugiri',
+      'Terrakion',      'Virizion',     'Zangoose',
+      'Adrenaline Orb', 'Assault Vest', 'Choice Band',
+      'Choice Specs',   'Flame Orb',    'Heatranite',
+      'Latiasite',      'Latiosite',    'Mirror Herb',
+      'Tatsugirinite',  'Toxic Orb',    'Weakness Policy'
+    ]
+  },
+  {
+    name: '[Gen 9 Champions] Roster Ranch Rumble',
+    desc: 'Randomized teams of ten Pok&eacute;mon using rental sets from Pok&eacute;mon Champions. Choose four of them at Team Preview.',
+    mod: 'champions',
+    gameType: 'doubles',
+    team: 'randomRRR',
+    bestOfDefault: true,
+    ruleset: [ 'Team Preview', 'Cancel Mod', 'Max Team Size = 10', 'Picked Team Size = 4' ]
   },
   {
     name: '[Gen 9 Champions] Custom Game',
@@ -113,32 +184,17 @@ export const Formats = [
     ]
   },
   {
-    name: '[Gen 9 Champions] Mega Evolution Battle',
-    desc: 'A VGC-based format where only Pokemon that are able to Mega Evolve are legal.',
+    name: '[Gen 9 Champions] National Dex',
     mod: 'champions',
-    gameType: 'doubles',
-    ruleset: [ 'Flat Rules', 'VGC Timer' ],
-    banlist: [ 'All Pokemon' ],
-    unbanlist: [
-      'Abomasnow',    'Absol',      'Aerodactyl',      'Aggron',
-      'Alakazam',     'Altaria',    'Ampharos',        'Audino',
-      'Banette',      'Barbaracle', 'Baxcalibur',      'Beedrill',
-      'Blastoise',    'Blaziken',   'Camerupt',        'Chandelure',
-      'Charizard',    'Chesnaught', 'Chimecho',        'Clefable',
-      'Crabominable', 'Delphox',    'Dragalge',        'Dragonite',
-      'Drampa',       'Eelektross', 'Emboar',          'Excadrill',
-      'Falinks',      'Feraligatr', 'Floette-Eternal', 'Froslass',
-      'Gallade',      'Garchomp',   'Gardevoir',       'Gengar',
-      'Glalie',       'Glimmora',   'Golisopod',       'Golurk',
-      'Greninja',     'Gyarados',   'Hawlucha',        'Heracross',
-      'Houndoom',     'Kangaskhan', 'Lopunny',         'Lucario',
-      'Malamar',      'Manectric',  'Mawile',          'Medicham',
-      'Meganium',     'Meowstic',   'Metagross',       'Pidgeot',
-      'Pinsir',       'Pyroar',     'Raichu',          'Sableye',
-      'Salamence',    'Sceptile',   'Scizor',          'Scolipede',
-      'Scovillain',   'Scrafty',    'Sharpedo',        'Skarmory',
-      'Slowbro',      'Staraptor',  'Starmie',         'Steelix',
-      'Swampert',     'Tyranitar',  'Venusaur',        'Victreebel'
+    ruleset: [ 'Standard NatDex' ],
+    banlist: [
+      'ND Uber',         'ND AG',
+      'Arena Trap',      'Moody',
+      'Power Construct', 'Shadow Tag',
+      "King's Rock",     'Quick Claw',
+      'Razor Fang',      'Assist',
+      'Baton Pass',      'Last Respects',
+      'Shed Tail'
     ]
   }
 ];

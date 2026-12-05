@@ -147,10 +147,10 @@ describe(`Emergency Exit`, () => {
 			{ species: "Stufful", moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const dragIndex = log.lastIndexOf('|drag|p2a: Stufful|Stufful, M|281/281');
-		const abilityIndex = log.lastIndexOf('|-activate|p1a: Golisopod|ability: Emergency Exit');
-		assert(dragIndex < abilityIndex, 'Stufful should be dragged in before Emergency Exit activates');
+		assert.logOrder(battle, [
+			'|drag|p2a: Stufful|Stufful, M|281/281',
+			'|-activate|p1a: Golisopod|ability: Emergency Exit',
+		]);
 		assert.equal(battle.requestState, 'switch');
 	});
 
@@ -453,5 +453,21 @@ describe(`Emergency Exit`, () => {
 		battle.makeChoices();
 		battle.makeChoices();
 		assert.equal(battle.requestState, 'switch');
+	});
+
+	it(`should not end the battle for a normal forced switch, and the switch count should reset every turn`, () => {
+		battle = common.createBattle([[
+			{ species: 'Golisopod', ability: 'emergencyexit', moves: ['sleeptalk'], ivs: EMPTY_IVS },
+			{ species: 'Clefable', ability: 'unaware', moves: ['sleeptalk'] },
+		], [
+			{ species: 'Raticate', ability: 'noguard', moves: ['superfang'] },
+		]]);
+		battle.makeChoices('auto', 'move superfang');
+		assert.equal(battle.requestState, 'switch');
+		assert.equal(battle.switchRequestsThisTurn, 1);
+		battle.makeChoices('switch 2', '');
+		assert.false(battle.ended);
+		assert.equal(battle.requestState, 'move');
+		assert.equal(battle.switchRequestsThisTurn, 0, 'The count should reset on a new turn');
 	});
 });

@@ -2762,7 +2762,10 @@
     },
     "greninjite": {
       "name": "Greninjite",
-      "megaStone": {"Greninja": "Greninja-Mega"},
+      "megaStone": {
+        "Greninja": "Greninja-Mega",
+        "Greninja-Bond": "Greninja-Mega"
+      },
       "itemUser": ["Greninja"],
       "num": 2577,
       "gen": 9,

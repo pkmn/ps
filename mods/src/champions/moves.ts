@@ -142,14 +142,6 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	conversion: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	conversion2: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	corrosivegas: {
 		inherit: true,
 		isNonstandard: null,
@@ -161,10 +153,6 @@ export const Moves: ModdedMoveDataTable = {
 	crushclaw: {
 		inherit: true,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
-	},
-	crushgrip: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	curse: {
 		inherit: true,
@@ -247,10 +235,6 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	doodle: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	doomdesire: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -278,10 +262,6 @@ export const Moves: ModdedMoveDataTable = {
 	dragonclaw: {
 		inherit: true,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
-	},
-	dragonenergy: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	dragonhammer: {
 		inherit: true,
@@ -429,6 +409,10 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
+	frostbreath: {
+		inherit: true,
+		accuracy: 100,
+	},
 	furyattack: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -573,6 +557,25 @@ export const Moves: ModdedMoveDataTable = {
 		isNonstandard: null,
 		pp: 5,
 	},
+	lastresort: {
+		inherit: true,
+		onDisableMove(pokemon) {
+			let disable = false;
+			if (pokemon.moveSlots.length < 2) {
+				disable = true;
+			} else {
+				for (const moveSlot of pokemon.moveSlots) {
+					if (!moveSlot.used && moveSlot.id !== 'lastresort') {
+						disable = true;
+						break;
+					}
+				}
+			}
+			if (disable) {
+				pokemon.disableMove('lastresort');
+			}
+		},
+	},
 	leafage: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -597,19 +600,11 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	lusterpurge: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	magicalleaf: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
 	magicaltorque: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	magmastorm: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -641,6 +636,10 @@ export const Moves: ModdedMoveDataTable = {
 		isNonstandard: "Past",
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
 	},
+	metalsound: {
+		inherit: true,
+		accuracy: 100,
+	},
 	meteorassault: {
 		inherit: true,
 		basePower: 170,
@@ -663,10 +662,6 @@ export const Moves: ModdedMoveDataTable = {
 		isNonstandard: "Past",
 	},
 	mist: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	mistball: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -725,10 +720,6 @@ export const Moves: ModdedMoveDataTable = {
 	octolock: {
 		inherit: true,
 		isNonstandard: null,
-	},
-	orderup: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	originpulse: {
 		inherit: true,
@@ -841,6 +832,16 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
+	rockslide: {
+		inherit: true,
+		desc: "Has a 20% chance to make the target flinch.",
+		shortDesc: "20% chance to make the foe(s) flinch.",
+		accuracy: 95,
+		secondary: {
+			chance: 20,
+			volatileStatus: 'flinch',
+		},
+	},
 	rockthrow: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -883,6 +884,10 @@ export const Moves: ModdedMoveDataTable = {
 	scratch: {
 		inherit: true,
 		isNonstandard: "Past",
+	},
+	screech: {
+		inherit: true,
+		accuracy: 100,
 	},
 	secretsword: {
 		inherit: true,
@@ -986,6 +991,10 @@ export const Moves: ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
+	steelwing: {
+		inherit: true,
+		accuracy: 100,
+	},
 	stomp: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -1069,10 +1078,6 @@ export const Moves: ModdedMoveDataTable = {
 		isNonstandard: "Past",
 	},
 	terastarstorm: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	thundercage: {
 		inherit: true,
 		isNonstandard: "Past",
 	},

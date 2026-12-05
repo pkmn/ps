@@ -38,6 +38,25 @@ export const Abilities: ModdedAbilityDataTable = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	flashfire: {
+		inherit: true,
+		onEnd: undefined, // no inherit
+		condition: {
+			inherit: true,
+			onModifyAtk(atk, attacker, defender, move) {
+				if (move.type === 'Fire') {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+			onModifySpA(atk, attacker, defender, move) {
+				if (move.type === 'Fire') {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+		},
+	},
 	healer: {
 		inherit: true,
 		desc: "50% chance this Pokemon's ally has its non-volatile status condition cured at the end of each turn.",
@@ -91,6 +110,26 @@ export const Abilities: ModdedAbilityDataTable = {
 	spicyspray: {
 		inherit: true,
 		isNonstandard: null,
+	},
+	stalwart: {
+		inherit: true,
+		desc: "This Pokemon's moves ignore substitutes and cannot be redirected to a different target by any effect.",
+		shortDesc: "This Pokemon's moves ignore substitutes and cannot be redirected by any effect.",
+		onModifyMove(move) {
+			// most of the implementation is in Battle#getTarget
+			move.tracksTarget = move.target !== 'scripted';
+			move.flags.bypasssub = 1;
+		},
+	},
+	toxicboost: {
+		inherit: true,
+		desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 2.",
+		shortDesc: "While this Pokemon is poisoned, its physical attacks have 2× power.",
+		onBasePower(basePower, attacker, defender, move) {
+			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+				return this.chainModify(2);
+			}
+		},
 	},
 	unseenfist: {
 		inherit: true,

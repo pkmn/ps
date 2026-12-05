@@ -3169,6 +3169,13 @@
       "desc": "This Pokemon's Speed is raised by 1 stage at the end of each full turn it has been on the field.",
       "shortDesc": "This Pokemon's Speed is raised 1 stage at the end of each full turn on the field."
     },
+    "specialorder": {
+      "isNonstandard": "Future",
+      "flags": {},
+      "name": "Special Order",
+      "num": 320,
+      "shortDesc": "On switch-in, this Pokemon's Sp. Atk is raised by 1 stage."
+    },
     "spicyspray": {
       "isNonstandard": "Future",
       "flags": {},

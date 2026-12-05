@@ -475,7 +475,7 @@
     "poliwhirl": {"tier": "ZU"},
     "poliwrath": {"tier": "RU"},
     "politoed": {"tier": "RU"},
-    "abra": {"tier": "ZU"},
+    "abra": {"tier": "ZUBL"},
     "kadabra": {"tier": "UUBL"},
     "alakazam": {"tier": "UUBL"},
     "machop": {"tier": "LC"},
@@ -613,7 +613,7 @@
     "aipom": {"tier": "ZU"},
     "sunkern": {"tier": "LC"},
     "sunflora": {"tier": "ZU"},
-    "yanma": {"tier": "ZU"},
+    "yanma": {"tier": "ZUBL"},
     "wooper": {"tier": "LC"},
     "quagsire": {"tier": "UU"},
     "murkrow": {"tier": "NU"},
@@ -6411,7 +6411,11 @@
     "vulpix": {"tier": "NFE", "doublesTier": "NFE", "natDexTier": "LC"},
     "vulpixalola": {"tier": "NFE"},
     "ninetales": {"tier": "ZU", "doublesTier": "DUU", "natDexTier": "RU"},
-    "ninetalesalola": {"tier": "ZU", "doublesTier": "DOU", "natDexTier": "RU"},
+    "ninetalesalola": {
+      "tier": "ZUBL",
+      "doublesTier": "DOU",
+      "natDexTier": "RU"
+    },
     "igglybuff": {"tier": "LC"},
     "jigglypuff": {"tier": "NFE"},
     "wigglytuff": {"tier": "ZU", "doublesTier": "(DUU)", "natDexTier": "RU"},
@@ -6609,7 +6613,7 @@
     "rhydon": {"tier": "PU", "doublesTier": "NFE", "natDexTier": "NFE"},
     "rhyperior": {"tier": "NU", "doublesTier": "(DUU)", "natDexTier": "RU"},
     "happiny": {"tier": "LC"},
-    "chansey": {"tier": "PU", "doublesTier": "NFE", "natDexTier": "RU"},
+    "chansey": {"tier": "PU", "doublesTier": "NFE", "natDexTier": "NFE"},
     "blissey": {"tier": "RU", "doublesTier": "(DUU)", "natDexTier": "RU"},
     "tangela": {
       "isNonstandard": "Past",
@@ -8650,7 +8654,7 @@
       "natDexTier": "Uber"
     },
     "slitherwing": {"tier": "UU", "doublesTier": "(DUU)", "natDexTier": "RU"},
-    "roaringmoon": {"tier": "OU", "doublesTier": "DOU", "natDexTier": "Uber"},
+    "roaringmoon": {"tier": "Uber", "doublesTier": "DOU", "natDexTier": "Uber"},
     "irontreads": {"tier": "OU", "doublesTier": "(DUU)", "natDexTier": "OU"},
     "ironmoth": {"tier": "OU", "doublesTier": "(DUU)", "natDexTier": "UUBL"},
     "ironhands": {"tier": "UUBL", "doublesTier": "DOU", "natDexTier": "UUBL"},

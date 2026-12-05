@@ -1263,8 +1263,9 @@ export namespace Protocol {
      * Clear the positive boosts from the `TARGET` Pokémon due to an `EFFECT` of the `POKEMON`
      * Pokémon. (For example: 'move: Spectral Thief').
      */
-    '|-clearpositiveboost|':
-      readonly ['-clearpositiveboost', PokemonIdent, PokemonIdent, EffectName];
+    '|-clearpositiveboost|': readonly [
+      '-clearpositiveboost', PokemonIdent, PokemonIdent, EffectName,
+    ];
     /**
      * `|-clearnegativeboost|POKEMON`
      *
@@ -2378,6 +2379,7 @@ function upgradeBattleArgs({args, kwArgs}: {
     }
     case 'move': {
       if (kwArgs.from === 'Magic Bounce') kwArgs.from = 'ability: Magic Bounce';
+      if (kwArgs.from === 'move: Pursuit') kwArgs.from = 'Pursuit';
       break;
     }
     case 'cant': {

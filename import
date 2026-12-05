@@ -271,10 +271,11 @@ const MOD_IMPORTS = {
   'data/mods/champions/moves.ts': ['ModdedMoveDataTable', 'Move', 'ActiveMove'],
   'data/mods/champions/rulesets.ts': ['ModdedFormatDataTable'],
   'data/mods/champions/scripts.ts': [
-    'ModdedBattleScriptsData', 'Pokemon', 'ActiveMove', 'Condition',
+    'ModdedBattleScriptsData', 'Pokemon', 'Move', 'ActiveMove', 'Condition',
   ],
 
   // championsregmb
+  'data/mods/championsregmb/abilities.ts': ['ModdedAbilityDataTable'],
   'data/mods/championsregmb/formats-data.ts': ['ModdedSpeciesFormatsDataTable'],
   'data/mods/championsregmb/items.ts': ['ModdedItemDataTable'],
   'data/mods/championsregmb/learnsets.ts': ['ModdedLearnsetDataTable'],
@@ -557,6 +558,7 @@ const OVERRIDDEN = new Set([
   'sim/tools/exhaustive-runner.ts',
   'sim/tools/index.ts',
   'test/main.js',
+  'test/sim/abilities/emergencyexit.js',
   'test/sim/dex.js',
   'test/sim/rulesets.js',
   'test/sim/team-validator/basic.js',
@@ -814,7 +816,10 @@ const changes = async (where, last, now, repo) => ({
       if (!file.startsWith('data/')) throw new Error('Unsupported import location');
       if (file.endsWith('formats.ts')) continue;
       let original = fs.readFileSync(path.resolve(ps, file), 'utf8');
-      original = original.replaceAll(/import\(.*\)\./g, '');
+      original = original
+        .replaceAll("import('../../../sim/team-validator').TeamValidator",
+          "import('@pkmn/sim').TeamValidator")
+        .replaceAll(/import\('\.\.\/.*'\)\./g, '');
       const match = /^data\/mods\/(champions|gen7letsgo)\/(abilities|items|moves)\.ts$/.exec(file);
       if (match) {
         const [, mod, table] = match;
