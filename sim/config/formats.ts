@@ -15,6 +15,26 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
+    name: '[Gen 9] OU',
+    mod: 'gen9',
+    ruleset: [ 'Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', '!Sleep Clause Mod' ],
+    banlist: [
+      'Uber',          'AG',
+      'Arena Trap',    'Moody',
+      'Shadow Tag',    "King's Rock",
+      'Razor Fang',    'Baton Pass',
+      'Last Respects', 'Shed Tail',
+      'Tera Blast'
+    ]
+  },
+  {
+    name: '[Gen 9] Doubles OU',
+    mod: 'gen9',
+    gameType: 'doubles',
+    ruleset: [ 'Standard Doubles', 'Evasion Abilities Clause' ],
+    banlist: [ 'DUber', 'Shadow Tag', 'Commander' ]
+  },
+  {
     name: '[Gen 9] Unrated Random Battle',
     mod: 'gen9',
     team: 'random',
@@ -61,19 +81,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Cancel Mod',
       'Sleep Clause Mod',
       'Illusion Level Mod'
-    ]
-  },
-  {
-    name: '[Gen 9] OU',
-    mod: 'gen9',
-    ruleset: [ 'Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', '!Sleep Clause Mod' ],
-    banlist: [
-      'Uber',          'AG',
-      'Arena Trap',    'Moody',
-      'Shadow Tag',    "King's Rock",
-      'Razor Fang',    'Baton Pass',
-      'Last Respects', 'Shed Tail',
-      'Tera Blast'
     ]
   },
   {
@@ -202,13 +209,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 9] Doubles OU',
-    mod: 'gen9',
-    gameType: 'doubles',
-    ruleset: [ 'Standard Doubles', 'Evasion Abilities Clause' ],
-    banlist: [ 'DUber', 'Shadow Tag', 'Commander' ]
-  },
-  {
     name: '[Gen 9] Doubles Ubers',
     mod: 'gen9',
     gameType: 'doubles',
@@ -245,36 +245,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 9] VGC 2024 Reg G',
-    mod: 'gen9',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [
-      'Flat Rules',
-      '!! Adjust Level = 50',
-      'Min Source Gen = 9',
-      'VGC Timer',
-      'Open Team Sheets',
-      'Limit One Restricted'
-    ],
-    restricted: [ 'Restricted Legendary' ]
-  },
-  {
-    name: '[Gen 9] VGC 2025 Reg I',
-    mod: 'gen9',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [
-      'Flat Rules',
-      '!! Adjust Level = 50',
-      'Min Source Gen = 9',
-      'VGC Timer',
-      'Open Team Sheets',
-      'Limit Two Restricted'
-    ],
-    restricted: [ 'Restricted Legendary' ]
-  },
-  {
     name: '[Gen 9] Doubles Custom Game',
     mod: 'gen9',
     gameType: 'doubles',
@@ -287,169 +257,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Max Move Count = 24',
       'Max Level = 9999',
       'Default Level = 100'
-    ]
-  },
-  {
-    name: '[Gen 9] 1v1',
-    mod: 'gen9',
-    ruleset: [
-      'Picked Team Size = 1',
-      'Max Team Size = 3',
-      'Standard',
-      'Terastal Clause',
-      'Sleep Moves Clause',
-      'Accuracy Moves Clause',
-      '!Sleep Clause Mod'
-    ],
-    banlist: [
-      'Arceus',             'Archaludon',          'Calyrex-Ice',
-      'Calyrex-Shadow',     'Chi-Yu',              'Cinderace',
-      'Deoxys',             'Deoxys-Attack',       'Deoxys-Defense',
-      'Deoxys-Speed',       'Dialga',              'Dialga-Origin',
-      'Dragonite',          'Eternatus',           'Flutter Mane',
-      'Gholdengo',          'Giratina',            'Giratina-Origin',
-      'Gouging Fire',       'Groudon',             'Ho-Oh',
-      'Jirachi',            'Koraidon',            'Kyogre',
-      'Kyurem-Black',       'Kyurem-White',        'Lugia',
-      'Lunala',             'Magearna',            'Meloetta',
-      'Mew',                'Mewtwo',              'Mimikyu',
-      'Miraidon',           'Necrozma',            'Necrozma-Dawn-Wings',
-      'Necrozma-Dusk-Mane', 'Ogerpon-Cornerstone', 'Ogerpon-Hearthflame',
-      'Palkia',             'Palkia-Origin',       'Rayquaza',
-      'Regidrago',          'Reshiram',            'Scream Tail',
-      'Shaymin-Sky',        'Solgaleo',            'Terapagos',
-      'Zacian',             'Zacian-Crowned',      'Zamazenta',
-      'Zamazenta-Crowned',  'Zekrom',              'Moody',
-      'Custap Berry',       'Focus Band',          'Focus Sash',
-      "King's Rock",        'Razor Fang',          'Quick Claw',
-      'Perish Song'
-    ]
-  },
-  {
-    name: '[Gen 9] 2v2 Doubles',
-    mod: 'gen9',
-    gameType: 'doubles',
-    ruleset: [
-      'Picked Team Size = 2',
-      'Max Team Size = 4',
-      'Standard Doubles',
-      'Accuracy Moves Clause',
-      'Terastal Clause',
-      'Sleep Clause Mod',
-      'Evasion Items Clause'
-    ],
-    banlist: [
-      'Arceus',               'Calyrex-Ice',
-      'Calyrex-Shadow',       'Chi-Yu',
-      'Deoxys-Attack',        'Dialga',
-      'Dialga-Origin',        'Eternatus',
-      'Giratina',             'Giratina-Origin',
-      'Groudon',              'Ho-Oh',
-      'Koraidon',             'Kyogre',
-      'Kyurem-White',         'Lugia',
-      'Lunala',               'Magearna',
-      'Mewtwo',               'Miraidon',
-      'Necrozma-Dawn-Wings',  'Necrozma-Dusk-Mane',
-      'Palkia',               'Palkia-Origin',
-      'Rayquaza',             'Reshiram',
-      'Solgaleo',             'Urshifu',
-      'Urshifu-Rapid-Strike', 'Zacian',
-      'Zacian-Crowned',       'Zamazenta',
-      'Zamazenta-Crowned',    'Zekrom',
-      'Commander',            'Moody',
-      'Focus Sash',           "King's Rock",
-      'Razor Fang',           'Ally Switch',
-      'Final Gambit',         'Perish Song',
-      'Swagger'
-    ]
-  },
-  { name: '[Gen 9] Anything Goes', mod: 'gen9', ruleset: [ 'Standard AG' ] },
-  {
-    name: '[Gen 9] ZU',
-    mod: 'gen9',
-    ruleset: [ '[Gen 9] PU' ],
-    banlist: [ 'PU', 'ZUBL', 'Unburden', 'Heat Rock' ]
-  },
-  {
-    name: '[Gen 9] Free-For-All',
-    mod: 'gen9',
-    gameType: 'freeforall',
-    ruleset: [
-      'Standard',
-      'Sleep Moves Clause',
-      '!Sleep Clause Mod',
-      '!Evasion Items Clause',
-      '!Species Clause'
-    ],
-    banlist: [
-      'Annihilape',         'Arceus',               'Calyrex-Ice',
-      'Calyrex-Shadow',     'Chi-Yu',               'Chien-Pao',
-      'Darkrai',            'Deoxys-Normal',        'Deoxys-Attack',
-      'Dialga',             'Dialga-Origin',        'Dondozo',
-      'Eternatus',          'Flutter Mane',         'Giratina',
-      'Giratina-Origin',    'Groudon',              'Ho-Oh',
-      'Hoopa-Unbound',      'Iron Bundle',          'Koraidon',
-      'Kyogre',             'Kyurem-White',         'Landorus-Incarnate',
-      'Lugia',              'Lunala',               'Magearna',
-      'Mewtwo',             'Miraidon',             'Necrozma-Dawn-Wings',
-      'Necrozma-Dusk-Mane', 'Ogerpon-Hearthflame',  'Palkia',
-      'Palkia-Origin',      'Rayquaza',             'Reshiram',
-      'Shaymin-Sky',        'Solgaleo',             'Spectrier',
-      'Terapagos',          'Ursaluna',             'Ursaluna-Bloodmoon',
-      'Urshifu',            'Urshifu-Rapid-Strike', 'Zacian',
-      'Zacian-Crowned',     'Zekrom',               'Moody',
-      'Shadow Tag',         'Toxic Chain',          'Toxic Debris',
-      'Aromatic Mist',      'Baton Pass',           'Coaching',
-      'Court Change',       'Decorate',             'Dragon Cheer',
-      'Final Gambit',       'Flatter',              'Fling',
-      'Floral Healing',     'Follow Me',            'Heal Pulse',
-      'Heart Swap',         'Last Respects',        'Malignant Chain',
-      'Poison Fang',        'Rage Powder',          'Skill Swap',
-      'Spicy Extract',      'Swagger',              'Toxic',
-      'Toxic Spikes'
-    ]
-  },
-  {
-    name: '[Gen 9] LC UU',
-    mod: 'gen9',
-    ruleset: [ '[Gen 9] LC' ],
-    banlist: [
-      'Chinchou',        'Elekid',
-      'Foongus',         'Glimmet',
-      'Gothita',         'Growlithe-Hisui',
-      'Impidimp',        'Mareanie',
-      'Mienfoo',         'Mudbray',
-      'Sandshrew-Alola', 'Tinkatink',
-      'Toedscool',       'Deerling',
-      'Minccino',        'Stunky',
-      'Wingull',         'Light Clay'
-    ]
-  },
-  {
-    name: '[Gen 9] Ubers UU',
-    mod: 'gen9',
-    ruleset: [ '[Gen 9] Ubers' ],
-    banlist: [
-      'Arceus-Normal',       'Arceus-Fairy',
-      'Arceus-Ground',       'Arceus-Water',
-      'Blissey',             'Calyrex-Ice',
-      'Deoxys-Attack',       'Deoxys-Speed',
-      'Eternatus',           'Flutter Mane',
-      'Giratina-Origin',     'Glimmora',
-      'Gliscor',             'Groudon',
-      'Hatterene',           'Ho-Oh',
-      'Kingambit',           'Koraidon',
-      'Kyogre',              'Kyurem-Black',
-      'Landorus-Therian',    'Lunala',
-      'Necrozma-Dusk-Mane',  'Ribombee',
-      'Terapagos',           'Ting-Lu',
-      'Zacian-Crowned',      'Arceus-Dragon',
-      'Arceus-Electric',     'Arceus-Fire',
-      'Arceus-Flying',       'Arceus-Ghost',
-      'Arceus-Steel',        'Giratina',
-      'Necrozma-Dawn-Wings', 'Rayquaza',
-      'Shaymin-Sky',         'Spectrier',
-      'Zacian',              'Zekrom'
     ]
   },
   {
@@ -570,59 +377,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 9] Pure Hackmons',
-    mod: 'gen9',
-    ruleset: [
-      'Team Preview',
-      'HP Percentage Mod',
-      'Cancel Mod',
-      'Hackmons Forme Legality',
-      'Species Reveal Clause',
-      'Endless Battle Clause'
-    ]
-  },
-  {
-    name: '[Gen 9] Triples',
-    mod: 'gen9',
-    gameType: 'triples',
-    ruleset: [ 'Standard Doubles', 'Evasion Abilities Clause' ],
-    banlist: [
-      'Annihilape',          'Arceus',
-      'Calyrex-Ice',         'Calyrex-Shadow',
-      'Darkrai',             'Dialga',
-      'Dialga-Origin',       'Eternatus',
-      'Flutter Mane',        'Giratina',
-      'Giratina-Origin',     'Groudon',
-      'Ho-Oh',               'Indeedee-M',
-      'Indeedee-F',          'Koraidon',
-      'Kyogre',              'Kyurem-Black',
-      'Kyurem-White',        'Lugia',
-      'Lunala',              'Magearna',
-      'Mewtwo',              'Miraidon',
-      'Necrozma-Dawn-Wings', 'Necrozma-Dusk-Mane',
-      'Palkia',              'Palkia-Origin',
-      'Rayquaza',            'Reshiram',
-      'Solgaleo',            'Terapagos',
-      'Urshifu',             'Urshifu-Rapid-Strike',
-      'Zacian',              'Zacian-Crowned',
-      'Zamazenta',           'Zamazenta-Crowned',
-      'Zekrom',              'Moody',
-      'Shadow Tag',          'Bright Powder',
-      "King's Rock",         'Razor Fang'
-    ]
-  },
-  {
-    name: '[Gen 7] Pure Hackmons',
-    mod: 'gen7',
-    ruleset: [
-      '-Nonexistent',
-      'Team Preview',
-      'HP Percentage Mod',
-      'Cancel Mod',
-      'Endless Battle Clause'
-    ]
-  },
-  {
     name: '[Gen 9] National Dex',
     mod: 'gen9',
     ruleset: [ 'Standard NatDex', 'Terastal Clause' ],
@@ -634,23 +388,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Razor Fang',      'Assist',
       'Baton Pass',      'Last Respects',
       'Shed Tail'
-    ]
-  },
-  {
-    name: '[Gen 8] National Dex',
-    mod: 'gen8',
-    ruleset: [ 'Standard NatDex', 'Dynamax Clause' ],
-    banlist: [
-      'ND Uber',
-      'ND AG',
-      'Arena Trap',
-      'Moody',
-      'Power Construct',
-      'Shadow Tag',
-      "King's Rock",
-      'Razor Fang',
-      'Quick Claw',
-      'Baton Pass'
     ]
   },
   {
@@ -819,6 +556,23 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ruleset: [ 'Standard AG', 'NatDex Mod' ]
   },
   {
+    name: '[Gen 8] National Dex',
+    mod: 'gen8',
+    ruleset: [ 'Standard NatDex', 'Dynamax Clause' ],
+    banlist: [
+      'ND Uber',
+      'ND AG',
+      'Arena Trap',
+      'Moody',
+      'Power Construct',
+      'Shadow Tag',
+      "King's Rock",
+      'Razor Fang',
+      'Quick Claw',
+      'Baton Pass'
+    ]
+  },
+  {
     name: '[Gen 8] National Dex Ubers',
     mod: 'gen8',
     ruleset: [
@@ -907,6 +661,169 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Focus Band',            "King's Rock",     'Quick Claw',
       'Razor Fang',            'Smooth Rock',     'Terrain Extender',
       'Baton Pass'
+    ]
+  },
+  {
+    name: '[Gen 9] 1v1',
+    mod: 'gen9',
+    ruleset: [
+      'Picked Team Size = 1',
+      'Max Team Size = 3',
+      'Standard',
+      'Terastal Clause',
+      'Sleep Moves Clause',
+      'Accuracy Moves Clause',
+      '!Sleep Clause Mod'
+    ],
+    banlist: [
+      'Arceus',             'Archaludon',          'Calyrex-Ice',
+      'Calyrex-Shadow',     'Chi-Yu',              'Cinderace',
+      'Deoxys',             'Deoxys-Attack',       'Deoxys-Defense',
+      'Deoxys-Speed',       'Dialga',              'Dialga-Origin',
+      'Dragonite',          'Eternatus',           'Flutter Mane',
+      'Gholdengo',          'Giratina',            'Giratina-Origin',
+      'Gouging Fire',       'Groudon',             'Ho-Oh',
+      'Jirachi',            'Koraidon',            'Kyogre',
+      'Kyurem-Black',       'Kyurem-White',        'Lugia',
+      'Lunala',             'Magearna',            'Meloetta',
+      'Mew',                'Mewtwo',              'Mimikyu',
+      'Miraidon',           'Necrozma',            'Necrozma-Dawn-Wings',
+      'Necrozma-Dusk-Mane', 'Ogerpon-Cornerstone', 'Ogerpon-Hearthflame',
+      'Palkia',             'Palkia-Origin',       'Rayquaza',
+      'Regidrago',          'Reshiram',            'Scream Tail',
+      'Shaymin-Sky',        'Solgaleo',            'Terapagos',
+      'Zacian',             'Zacian-Crowned',      'Zamazenta',
+      'Zamazenta-Crowned',  'Zekrom',              'Moody',
+      'Custap Berry',       'Focus Band',          'Focus Sash',
+      "King's Rock",        'Razor Fang',          'Quick Claw',
+      'Perish Song'
+    ]
+  },
+  {
+    name: '[Gen 9] 2v2 Doubles',
+    mod: 'gen9',
+    gameType: 'doubles',
+    ruleset: [
+      'Picked Team Size = 2',
+      'Max Team Size = 4',
+      'Standard Doubles',
+      'Accuracy Moves Clause',
+      'Terastal Clause',
+      'Sleep Clause Mod',
+      'Evasion Items Clause'
+    ],
+    banlist: [
+      'Arceus',               'Calyrex-Ice',
+      'Calyrex-Shadow',       'Chi-Yu',
+      'Deoxys-Attack',        'Dialga',
+      'Dialga-Origin',        'Eternatus',
+      'Giratina',             'Giratina-Origin',
+      'Groudon',              'Ho-Oh',
+      'Koraidon',             'Kyogre',
+      'Kyurem-White',         'Lugia',
+      'Lunala',               'Magearna',
+      'Mewtwo',               'Miraidon',
+      'Necrozma-Dawn-Wings',  'Necrozma-Dusk-Mane',
+      'Palkia',               'Palkia-Origin',
+      'Rayquaza',             'Reshiram',
+      'Solgaleo',             'Urshifu',
+      'Urshifu-Rapid-Strike', 'Zacian',
+      'Zacian-Crowned',       'Zamazenta',
+      'Zamazenta-Crowned',    'Zekrom',
+      'Commander',            'Moody',
+      'Focus Sash',           "King's Rock",
+      'Razor Fang',           'Ally Switch',
+      'Final Gambit',         'Perish Song',
+      'Swagger'
+    ]
+  },
+  { name: '[Gen 9] Anything Goes', mod: 'gen9', ruleset: [ 'Standard AG' ] },
+  {
+    name: '[Gen 9] ZU',
+    mod: 'gen9',
+    ruleset: [ '[Gen 9] PU' ],
+    banlist: [ 'PU', 'ZUBL', 'Unburden', 'Heat Rock' ]
+  },
+  {
+    name: '[Gen 9] Free-For-All',
+    mod: 'gen9',
+    gameType: 'freeforall',
+    ruleset: [
+      'Standard',
+      'Sleep Moves Clause',
+      '!Sleep Clause Mod',
+      '!Evasion Items Clause',
+      '!Species Clause'
+    ],
+    banlist: [
+      'Annihilape',         'Arceus',               'Calyrex-Ice',
+      'Calyrex-Shadow',     'Chi-Yu',               'Chien-Pao',
+      'Darkrai',            'Deoxys-Normal',        'Deoxys-Attack',
+      'Dialga',             'Dialga-Origin',        'Dondozo',
+      'Eternatus',          'Flutter Mane',         'Giratina',
+      'Giratina-Origin',    'Groudon',              'Ho-Oh',
+      'Hoopa-Unbound',      'Iron Bundle',          'Koraidon',
+      'Kyogre',             'Kyurem-White',         'Landorus-Incarnate',
+      'Lugia',              'Lunala',               'Magearna',
+      'Mewtwo',             'Miraidon',             'Necrozma-Dawn-Wings',
+      'Necrozma-Dusk-Mane', 'Ogerpon-Hearthflame',  'Palkia',
+      'Palkia-Origin',      'Rayquaza',             'Reshiram',
+      'Shaymin-Sky',        'Solgaleo',             'Spectrier',
+      'Terapagos',          'Ursaluna',             'Ursaluna-Bloodmoon',
+      'Urshifu',            'Urshifu-Rapid-Strike', 'Zacian',
+      'Zacian-Crowned',     'Zekrom',               'Moody',
+      'Shadow Tag',         'Toxic Chain',          'Toxic Debris',
+      'Aromatic Mist',      'Baton Pass',           'Coaching',
+      'Court Change',       'Decorate',             'Dragon Cheer',
+      'Final Gambit',       'Flatter',              'Fling',
+      'Floral Healing',     'Follow Me',            'Heal Pulse',
+      'Heart Swap',         'Last Respects',        'Malignant Chain',
+      'Poison Fang',        'Rage Powder',          'Skill Swap',
+      'Spicy Extract',      'Swagger',              'Toxic',
+      'Toxic Spikes'
+    ]
+  },
+  {
+    name: '[Gen 9] LC UU',
+    mod: 'gen9',
+    ruleset: [ '[Gen 9] LC' ],
+    banlist: [
+      'Chinchou',        'Elekid',
+      'Foongus',         'Glimmet',
+      'Gothita',         'Growlithe-Hisui',
+      'Impidimp',        'Mareanie',
+      'Mienfoo',         'Mudbray',
+      'Sandshrew-Alola', 'Tinkatink',
+      'Toedscool',       'Deerling',
+      'Minccino',        'Stunky',
+      'Wingull',         'Light Clay'
+    ]
+  },
+  {
+    name: '[Gen 9] Ubers UU',
+    mod: 'gen9',
+    ruleset: [ '[Gen 9] Ubers' ],
+    banlist: [
+      'Arceus-Normal',       'Arceus-Fairy',
+      'Arceus-Ground',       'Arceus-Water',
+      'Blissey',             'Calyrex-Ice',
+      'Deoxys-Attack',       'Deoxys-Speed',
+      'Eternatus',           'Flutter Mane',
+      'Giratina-Origin',     'Glimmora',
+      'Gliscor',             'Groudon',
+      'Hatterene',           'Ho-Oh',
+      'Kingambit',           'Koraidon',
+      'Kyogre',              'Kyurem-Black',
+      'Landorus-Therian',    'Lunala',
+      'Necrozma-Dusk-Mane',  'Ribombee',
+      'Terapagos',           'Ting-Lu',
+      'Zacian-Crowned',      'Arceus-Dragon',
+      'Arceus-Electric',     'Arceus-Fire',
+      'Arceus-Flying',       'Arceus-Ghost',
+      'Arceus-Steel',        'Giratina',
+      'Necrozma-Dawn-Wings', 'Rayquaza',
+      'Shaymin-Sky',         'Spectrier',
+      'Zacian',              'Zekrom'
     ]
   },
   {
@@ -1188,6 +1105,59 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
+    name: '[Gen 9] Pure Hackmons',
+    mod: 'gen9',
+    ruleset: [
+      'Team Preview',
+      'HP Percentage Mod',
+      'Cancel Mod',
+      'Hackmons Forme Legality',
+      'Species Reveal Clause',
+      'Endless Battle Clause'
+    ]
+  },
+  {
+    name: '[Gen 9] Triples',
+    mod: 'gen9',
+    gameType: 'triples',
+    ruleset: [ 'Standard Doubles', 'Evasion Abilities Clause' ],
+    banlist: [
+      'Annihilape',          'Arceus',
+      'Calyrex-Ice',         'Calyrex-Shadow',
+      'Darkrai',             'Dialga',
+      'Dialga-Origin',       'Eternatus',
+      'Flutter Mane',        'Giratina',
+      'Giratina-Origin',     'Groudon',
+      'Ho-Oh',               'Indeedee-M',
+      'Indeedee-F',          'Koraidon',
+      'Kyogre',              'Kyurem-Black',
+      'Kyurem-White',        'Lugia',
+      'Lunala',              'Magearna',
+      'Mewtwo',              'Miraidon',
+      'Necrozma-Dawn-Wings', 'Necrozma-Dusk-Mane',
+      'Palkia',              'Palkia-Origin',
+      'Rayquaza',            'Reshiram',
+      'Solgaleo',            'Terapagos',
+      'Urshifu',             'Urshifu-Rapid-Strike',
+      'Zacian',              'Zacian-Crowned',
+      'Zamazenta',           'Zamazenta-Crowned',
+      'Zekrom',              'Moody',
+      'Shadow Tag',          'Bright Powder',
+      "King's Rock",         'Razor Fang'
+    ]
+  },
+  {
+    name: '[Gen 7] Pure Hackmons',
+    mod: 'gen7',
+    ruleset: [
+      '-Nonexistent',
+      'Team Preview',
+      'HP Percentage Mod',
+      'Cancel Mod',
+      'Endless Battle Clause'
+    ]
+  },
+  {
     name: '[Gen 8] OU',
     mod: 'gen8',
     ruleset: [ 'Standard', 'Dynamax Clause' ],
@@ -1345,6 +1315,118 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ruleset: [ 'Standard', '!Switch Priority Clause Mod' ],
     banlist: [ 'Uber', 'Quick Claw', 'Soul Dew', 'Explosion', 'Self-Destruct', 'Swagger' ],
     unbanlist: [ 'Wobbuffet', 'Wynaut' ]
+  },
+  {
+    name: '[Gen 9] VGC 2025 Reg I',
+    mod: 'gen9',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [
+      'Flat Rules',
+      '!! Adjust Level = 50',
+      'Min Source Gen = 9',
+      'VGC Timer',
+      'Open Team Sheets',
+      'Limit Two Restricted'
+    ],
+    restricted: [ 'Restricted Legendary' ]
+  },
+  {
+    name: '[Gen 9] VGC 2024 Reg G',
+    mod: 'gen9',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [
+      'Flat Rules',
+      '!! Adjust Level = 50',
+      'Min Source Gen = 9',
+      'VGC Timer',
+      'Open Team Sheets',
+      'Limit One Restricted'
+    ],
+    restricted: [ 'Restricted Legendary' ]
+  },
+  {
+    name: '[Gen 8] VGC 2022',
+    mod: 'gen8',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [
+      'Flat Rules',
+      '!! Adjust Level = 50',
+      'Min Source Gen = 8',
+      'VGC Timer',
+      'Limit Two Restricted'
+    ],
+    restricted: [ 'Restricted Legendary' ]
+  },
+  {
+    name: '[Gen 8] VGC 2021',
+    mod: 'gen8',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', '!! Adjust Level = 50', 'Min Source Gen = 8', 'VGC Timer' ]
+  },
+  {
+    name: '[Gen 7] VGC 2019',
+    mod: 'gen7',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [
+      'Flat Rules',
+      '!! Adjust Level = 50',
+      'Min Source Gen = 7',
+      'VGC Timer',
+      'Limit Two Restricted'
+    ],
+    restricted: [ 'Restricted Legendary' ],
+    banlist: [ 'Unown', 'Battle Bond' ]
+  },
+  {
+    name: '[Gen 7] VGC 2018',
+    mod: 'gen7',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [
+      'Flat Rules',
+      '!! Adjust Level = 50',
+      'Min Source Gen = 7',
+      'VGC Timer',
+      '!! Timer Starting = 300'
+    ],
+    banlist: [
+      'Oranguru + Symbiosis',
+      'Passimian + Defiant',
+      'Unown',
+      'Custap Berry',
+      'Enigma Berry',
+      'Jaboca Berry',
+      'Micle Berry',
+      'Rowap Berry',
+      'Battle Bond'
+    ]
+  },
+  {
+    name: '[Gen 6] VGC 2015',
+    mod: 'gen6',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', 'Min Source Gen = 6' ],
+    banlist: [
+      'Soul Dew',
+      'Articuno + Snow Cloak',
+      'Zapdos + Static',
+      'Moltres + Flame Body',
+      'Dragonite + Barrier'
+    ]
+  },
+  {
+    name: '[Gen 5] VGC 2013',
+    mod: 'gen5',
+    gameType: 'doubles',
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules' ],
+    banlist: [ 'Chatot', 'Dark Void', 'Sky Drop', 'Soul Dew' ]
   },
   {
     name: '[Gen 8] Ubers',
@@ -1520,27 +1602,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     banlist: [ 'DOU', 'DBL' ]
   },
   {
-    name: '[Gen 8] VGC 2022',
-    mod: 'gen8',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [
-      'Flat Rules',
-      '!! Adjust Level = 50',
-      'Min Source Gen = 8',
-      'VGC Timer',
-      'Limit Two Restricted'
-    ],
-    restricted: [ 'Restricted Legendary' ]
-  },
-  {
-    name: '[Gen 8] VGC 2021',
-    mod: 'gen8',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules', '!! Adjust Level = 50', 'Min Source Gen = 8', 'VGC Timer' ]
-  },
-  {
     name: '[Gen 8 BDSP] Doubles OU',
     mod: 'gen8bdsp',
     gameType: 'doubles',
@@ -1710,45 +1771,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     banlist: [ 'DOU', 'DBL' ]
   },
   {
-    name: '[Gen 7] VGC 2019',
-    mod: 'gen7',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [
-      'Flat Rules',
-      '!! Adjust Level = 50',
-      'Min Source Gen = 7',
-      'VGC Timer',
-      'Limit Two Restricted'
-    ],
-    restricted: [ 'Restricted Legendary' ],
-    banlist: [ 'Unown', 'Battle Bond' ]
-  },
-  {
-    name: '[Gen 7] VGC 2018',
-    mod: 'gen7',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [
-      'Flat Rules',
-      '!! Adjust Level = 50',
-      'Min Source Gen = 7',
-      'VGC Timer',
-      '!! Timer Starting = 300'
-    ],
-    banlist: [
-      'Oranguru + Symbiosis',
-      'Passimian + Defiant',
-      'Unown',
-      'Custap Berry',
-      'Enigma Berry',
-      'Jaboca Berry',
-      'Micle Berry',
-      'Rowap Berry',
-      'Battle Bond'
-    ]
-  },
-  {
     name: '[Gen 7] Battle Spot Doubles',
     mod: 'gen7',
     gameType: 'doubles',
@@ -1901,20 +1923,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
     ]
   },
   {
-    name: '[Gen 6] VGC 2015',
-    mod: 'gen6',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules', 'Min Source Gen = 6' ],
-    banlist: [
-      'Soul Dew',
-      'Articuno + Snow Cloak',
-      'Zapdos + Static',
-      'Moltres + Flame Body',
-      'Dragonite + Barrier'
-    ]
-  },
-  {
     name: '[Gen 6] Battle Spot Doubles',
     mod: 'gen6',
     gameType: 'doubles',
@@ -2064,14 +2072,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
       'Max Level = 9999',
       'Default Level = 100'
     ]
-  },
-  {
-    name: '[Gen 5] VGC 2013',
-    mod: 'gen5',
-    gameType: 'doubles',
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules' ],
-    banlist: [ 'Chatot', 'Dark Void', 'Sky Drop', 'Soul Dew' ]
   },
   {
     name: '[Gen 5] Doubles Custom Game',

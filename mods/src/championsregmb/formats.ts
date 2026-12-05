@@ -2,21 +2,6 @@
 
 export const Formats = [
   {
-    name: '[Gen 9 Champions] VGC 2026 Reg M-B',
-    mod: 'championsregmb',
-    gameType: 'doubles',
-    searchShow: false,
-    bestOfDefault: true,
-    ruleset: [ 'Flat Rules', 'VGC Timer', 'Open Team Sheets' ]
-  },
-  {
-    name: '[Gen 9 Champions] VGC 2026 Reg M-B (Bo3)',
-    mod: 'championsregmb',
-    gameType: 'doubles',
-    searchShow: false,
-    ruleset: [ 'Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3' ]
-  },
-  {
     name: '[Gen 9 Champions] 4v4 Doubles UU',
     desc: 'VGC rules, but only Pok&eacute;mon that get less than 4.52% usage on the [Gen 9 Champions] VGC 2026 Reg M-B ladder are legal, as well as a few other guidelines.',
     mod: 'championsregmb',
@@ -48,5 +33,20 @@ export const Formats = [
       'Focus Band',       "King's Rock",
       'Quick Claw'
     ]
+  },
+  {
+    name: '[Gen 9 Champions] VGC 2026 Reg M-B',
+    mod: 'championsregmb',
+    gameType: 'doubles',
+    searchShow: false,
+    bestOfDefault: true,
+    ruleset: [ 'Flat Rules', 'VGC Timer', 'Open Team Sheets' ]
+  },
+  {
+    name: '[Gen 9 Champions] VGC 2026 Reg M-B (Bo3)',
+    mod: 'championsregmb',
+    gameType: 'doubles',
+    searchShow: false,
+    ruleset: [ 'Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3' ]
   }
 ];

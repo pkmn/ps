@@ -96,10 +96,13 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	lcotm: "[Gen 9] Camomons",
 	ommotm: "[Gen 9] National Dex Pokebilities AAA",
 	ommspotlight: "[Gen 9] National Dex Pokebilities AAA",
-	pmotm: "[Gen 9] Resetmons Random Battle",
-	reset: "[Gen 9] Resetmons Random Battle",
+	pmotm: "[Gen 9] Touhoumons Random Battle",
+	toho: "[Gen 9] Touhoumons Random Battle",
+	tohodubs: "[Gen 9] Touhoumons Doubles",
 	pmlc: "[Gen 9] Mix and Mega: Limited Supply Random Battle",
 	mnmls: "[Gen 9] Mix and Mega: Limited Supply Random Battle",
+	halloadvent: "[Gen 9] Pet Mods's Halloween! Random Battle",
+	pmhalloween: "[Gen 9] Pet Mods's Halloween!",
 
 	// mega evos --- 1st ordered alphabetically by species, 2nd by alias
 	megasnow: "Abomasnow-Mega",

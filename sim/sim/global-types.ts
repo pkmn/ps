@@ -59,7 +59,7 @@ declare namespace TierTypes {
 	export type Singles = "AG" | "Uber" | "(AG)" | "OU" | "(OU)" | "UUBL" | "UU" | "RUBL" | "RU" | "NUBL" | "NU" |
 		"PUBL" | "PU" | "ZUBL" | "ZU" | "NFE" | "LC";
 	export type Doubles = "DUber" | "(DUber)" | "DOU" | "(DOU)" | "DBL" | "DUU" | "(DUU)" | "NFE" | "LC";
-	export type Other = "Unreleased" | "Illegal" | "CAP" | "CAP NFE" | "CAP LC";
+	export type Other = "Unreleased" | "Illegal" | "CAP" | "CAP NFE" | "CAP LC" | "Petmod";
 }
 
 interface EventInfo {
@@ -170,6 +170,7 @@ type SideID = 'p1' | 'p2' | 'p3' | 'p4';
 type SpreadMoveTargets = (Pokemon | false | null)[];
 type SpreadMoveDamage = (number | boolean | undefined)[];
 type ZMoveOptions = ({ move: string, target: MoveTarget } | null)[];
+type DynamaxOptions = import('./side').DynamaxOptions;
 
 interface BattleScriptsData {
 	gen: number;
@@ -293,7 +294,6 @@ interface ModdedBattleSide {
 
 interface ModdedBattlePokemon {
 	inherit?: true;
-	lostItemForDelibird?: Item | null;
 	boostBy?: (this: Pokemon, boost: SparseBoostsTable) => boolean | number;
 	clearBoosts?: (this: Pokemon) => void;
 	clearVolatile?: (this: Pokemon, includeSwitchFlags?: boolean) => void;
@@ -323,6 +323,7 @@ interface ModdedBattlePokemon {
 		move: string, id: string, disabled?: string | boolean, disabledSource?: string,
 		target?: string, pp?: number, maxpp?: number,
 	}[];
+	getSmartTargets?: (this: Pokemon, target: Pokemon, move: ActiveMove) => Pokemon[];
 	getMoveTargets?: (this: Pokemon, move: ActiveMove, target: Pokemon) => {
 		targets: Pokemon[], pressureTargets: Pokemon[],
 	};
@@ -364,6 +365,8 @@ interface ModdedBattlePokemon {
 	queryLinkMove?: (
 		this: Pokemon, move: ActiveMove, ignoreDisabled?: boolean
 	) => { linkIndex: number, linkedMoves: [ActiveMove, ActiveMove] };
+
+	getDynamaxRequest?: (this: Pokemon, skipChecks?: boolean) => DynamaxOptions | undefined;
 }
 
 interface ModdedBattleQueue extends Partial<BattleQueue> {

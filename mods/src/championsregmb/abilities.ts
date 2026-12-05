@@ -1,6 +1,10 @@
 import type {ModdedAbilityDataTable} from '@pkmn/sim';
 
 export const Abilities: ModdedAbilityDataTable = {
+	auraguard: {
+		inherit: true,
+		isNonstandard: "Future",
+	},
 	flashfire: {
 		inherit: true,
 		onEnd(pokemon) {
@@ -21,6 +25,10 @@ export const Abilities: ModdedAbilityDataTable = {
 				}
 			},
 		},
+	},
+	specialorder: {
+		inherit: true,
+		isNonstandard: "Future",
 	},
 	stalwart: {
 		inherit: true,

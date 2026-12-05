@@ -21,6 +21,7 @@ export default [...pkmn, {
   rules: {
     "@stylistic/eol-last": "off",
     "@stylistic/indent": "off",
+    "@stylistic/member-delimiter-style": "off",
     "@stylistic/no-mixed-spaces-and-tabs": "off",
     "@stylistic/object-curly-spacing": "off",
     "@stylistic/operator-linebreak": "off",
@@ -30,6 +31,7 @@ export default [...pkmn, {
     "@typescript-eslint/prefer-optional-chain": "off",
     "@typescript-eslint/restrict-template-expressions": "off",
     "max-len": "off",
+    "no-case-declarations": "off",
     "no-useless-assignment": "off",
   }
 }];

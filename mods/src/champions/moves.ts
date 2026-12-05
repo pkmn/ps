@@ -642,8 +642,8 @@ export const Moves: ModdedMoveDataTable = {
 	},
 	meteorassault: {
 		inherit: true,
-		basePower: 170,
 		isNonstandard: null,
+		basePower: 170,
 	},
 	metronome: {
 		inherit: true,
@@ -720,6 +720,26 @@ export const Moves: ModdedMoveDataTable = {
 	octolock: {
 		inherit: true,
 		isNonstandard: null,
+	},
+	orderup: {
+		inherit: true,
+		desc: "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect does not happen if the Tatsugiri that activated the effect has since fainted.",
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (!pokemon.volatiles['commanded']) return;
+			const tatsugiri = pokemon.volatiles['commanded'].source;
+			if (!tatsugiri.isActive || tatsugiri.baseSpecies.baseSpecies !== 'Tatsugiri') return;
+			switch (tatsugiri.baseSpecies.forme) {
+			case 'Droopy':
+				this.boost({ def: 1 }, pokemon, pokemon);
+				break;
+			case 'Stretchy':
+				this.boost({ spe: 1 }, pokemon, pokemon);
+				break;
+			default:
+				this.boost({ atk: 1 }, pokemon, pokemon);
+				break;
+			}
+		},
 	},
 	originpulse: {
 		inherit: true,
