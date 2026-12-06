@@ -279,7 +279,14 @@ class Runner {
 
         // FIXME: workaround for crash in smogon/pokemon-showdown-client's animateMove...
         ps.battle.seeking = Infinity;
-        ps.battle.add(line);
+        // Battle#add -> Battle#nextStep yields via setTimeout if a step takes >300ms (and never
+        // resumes because BattleSceneStub#interruptionCount is NaN), leaving atQueueEnd=false and
+        // dropping all later lines. Step synchronously instead.
+        if (line) {
+          ps.battle.stepQueue.push(line);
+          ps.battle.run(line);
+          ps.battle.currentStep++;
+        }
 
         const {args, kwArgs} = Protocol.parseBattleLine(line);
         if (!UNLOGGED.has(args[0])) pkmn.log += pkmn.formatter.formatText(args, kwArgs);
@@ -338,4 +345,5 @@ class ClientExhaustiveRunner extends ExhaustiveRunner {
 }
 
 exports.ExhaustiveRunner = ClientExhaustiveRunner;
+exports.Runner = Runner;
 exports.UNLOGGED = UNLOGGED;

@@ -8,7 +8,7 @@ const {Protocol} = require('@pkmn/protocol');
 const {Dex} = require('@pkmn/sim');
 const {LogFormatter} = require('@pkmn/view');
 
-const {ExhaustiveRunner, UNLOGGED} = require('./client');
+const {ExhaustiveRunner, Runner, UNLOGGED} = require('./client');
 
 const SKIPPED = new Set([]);
 
@@ -45,6 +45,42 @@ describe('client', () => {
         console.error(name);
         throw e;
       }
+    }
+  });
+
+  it('steps synchronously even when steps exceed 300ms', async () => {
+    const realNow = Date.now;
+    let now = realNow();
+    Date.now = () => (now += 301);
+    try {
+      const stream = [
+        [
+          '|t:|1',
+          '|gametype|singles',
+          '|player|p1|Bot 1||',
+          '|player|p2|Bot 2||',
+          '|teamsize|p1|1',
+          '|teamsize|p2|1',
+          '|gen|7',
+          '|tier|[Gen 7] Custom Game',
+          '|start',
+          '|switch|p1a: Pikachu|Pikachu, L50, M|100/100',
+          '|switch|p2a: Eevee|Eevee, L50, F|100/100',
+          '|turn|1',
+        ].join('\n'),
+        [
+          '|t:|2',
+          '|move|p1a: Pikachu|Splash|p1a: Pikachu',
+          '|-nothing',
+          '|move|p2a: Eevee|Splash|p2a: Eevee',
+          '|-nothing',
+          '|upkeep',
+          '|turn|2',
+        ].join('\n'),
+      ];
+      await expect(new Runner({}).process(stream, 'p1')).resolves.toBeUndefined();
+    } finally {
+      Date.now = realNow;
     }
   });
 });
