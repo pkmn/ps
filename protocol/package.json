@@ -40,8 +40,8 @@
     "@pkmn/types": "^5.0.0"
   },
   "devDependencies": {
-    "@pkmn/dex": "^0.11.1",
-    "@pkmn/data": "^0.11.1"
+    "@pkmn/dex": "^0.11.2",
+    "@pkmn/data": "^0.11.2"
   },
   "scripts": {
     "lint": "eslint --cache src",

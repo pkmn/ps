@@ -221,8 +221,6 @@ export class ModdedDex {
 	mod(mod: string | undefined, modData?: ModData): ModdedDex {
 		if (!mod) return dexes['base'];
 		const modid = toID(mod);
-		if (modData?.Types && !modData.TypeChart) modData.TypeChart = modData.Types;
-		if (modData?.Species && !modData.Pokedex) modData.Pokedex = modData.Species;
 		const dex = (modid in dexes) && !modData ? dexes[modid] : new ModdedDex(modid);
 		dex.loadData(modData);
 		dexes[modid] = dex;
@@ -451,7 +449,11 @@ export class ModdedDex {
 		dataType: DataType,
 		modData?: DeepPartial<ModdedDex['data']>
 	): AnyObject | void {
-		if (modData) return modData[dataType];
+		if (modData) {
+			if (dataType === 'TypeChart') return modData.TypeChart ?? modData.Types;
+			if (dataType === 'Pokedex') return modData.Pokedex ?? modData.Species;
+			return modData[dataType];
+		}
 		return (dexData as any)[mod === 'base' ? BASE_MOD : mod][dataType];
 	}
 

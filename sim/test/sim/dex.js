@@ -25,6 +25,19 @@ describe('Mod loader', () => {
 			assert.equal(Dex.mod('gen2').moves.get('crunch').secondaries[0].boosts.def, undefined);
 		}
 	});
+	it('should not mutate non-extensible modData objects (e.g. ESM module namespaces)', () => {
+		const Dex = require('./../../build/cjs/sim/dex').Dex;
+		const modData = Object.freeze({
+			Scripts: {inherit: 'gen9', gen: 9},
+			Species: {frozenmon: {name: 'Frozenmon'}},
+			Types: {normal: {inherit: true, damageTaken: {Bug: 1}}},
+		});
+		const dex = Dex.mod('frozenmod', modData);
+		assert.equal(dex.species.get('frozenmon').name, 'Frozenmon');
+		assert.equal(dex.types.get('Normal').damageTaken.Bug, 1);
+		assert.equal(modData.Pokedex, undefined);
+		assert.equal(modData.TypeChart, undefined);
+	});
 });
 
 describe('Dex#getEffect', () => {
