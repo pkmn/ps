@@ -9,6 +9,8 @@ const child_process = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
+const ts = require('typescript');
+
 const ps = path.resolve(__dirname, '../vendor/pokemon-showdown');
 const psc = path.resolve(__dirname, '../vendor/pokemon-showdown-client');
 const play = path.join(psc, 'play.pokemonshowdown.com');
@@ -153,10 +155,29 @@ process.stdout.write('Building `data/text/en.js`... ');
 }
 console.log('DONE');
 
-// Compile only the 5 client TS files loaded by integration/src/test/client.js
+// Compile only the 5 client TS files loaded by integration/src/test/client.js.
+// Strip top-level imports/exports (like pokemon-showdown-client's babel-plugin-remove-import-export)
+// since these files share symbols via globals rather than compiled sibling modules.
 process.stdout.write('Compiling smogon/pokemon-showdown-client battle files... ');
 {
-  const babel = require(require.resolve('@babel/core', {paths: [psc]}));
+  const stripImportsAndExports = ctx => sf => ts.factory.updateSourceFile(
+    sf,
+    sf.statements.flatMap(stmt => {
+      if (
+        ts.isImportDeclaration(stmt) ||
+        ts.isExportDeclaration(stmt) ||
+        ts.isExportAssignment(stmt)
+      ) {
+        return [];
+      }
+      return [ts.visitEachChild(
+        stmt,
+        n => (n.kind === ts.SyntaxKind.ExportKeyword || n.kind === ts.SyntaxKind.DefaultKeyword
+          ? undefined : n),
+        ctx
+      )];
+    })
+  );
   const files = [
     'battle-dex-data.ts',
     'battle-dex.ts',
@@ -167,8 +188,16 @@ process.stdout.write('Compiling smogon/pokemon-showdown-client battle files... '
   for (const file of files) {
     const src = path.join(play, 'src', file);
     const dest = path.join(jsDir, file.replace(/\.ts$/, '.js'));
-    const res = babel.transformFileSync(src, {cwd: psc, sourceMaps: false});
-    fs.writeFileSync(dest, res.code);
+    const {outputText} = ts.transpileModule(fs.readFileSync(src, 'utf8'), {
+      fileName: src,
+      compilerOptions: {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.ESNext,
+        useDefineForClassFields: false,
+      },
+      transformers: {after: [stripImportsAndExports]},
+    });
+    fs.writeFileSync(dest, `'use strict';\n${outputText}`);
   }
 }
 console.log('DONE');

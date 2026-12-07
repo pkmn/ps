@@ -38,7 +38,7 @@
     "test": "jest",
     "pretest": "npm run compile",
     "posttest": "npm run lint",
-    "postinstall": "npm -C ../vendor/pokemon-showdown ci --omit=dev && npm -C ../vendor/pokemon-showdown-client install --omit=dev"
+    "postinstall": "npm -C ../vendor/pokemon-showdown ci --omit=dev"
   },
   "jest": {
     "preset": "ts-jest",
