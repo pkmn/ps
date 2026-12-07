@@ -31,14 +31,14 @@
   "scripts": {
     "lint": "eslint --cache src",
     "fix": "eslint --fix src",
-    "compile": "tsc -p . && node ../vendor/pokemon-showdown/build && node build-client",
+    "compile": "tsc -p . && node build-client",
     "build": "npm run compile && parcel build index.html",
     "gh-pages": "npm run compile && parcel build --public-url /ps/integration/ index.html",
     "start": "parcel index.html",
     "test": "jest",
     "pretest": "npm run compile",
     "posttest": "npm run lint",
-    "postinstall": "npm -C ../vendor/pokemon-showdown install && npm -C ../vendor/pokemon-showdown-client install"
+    "postinstall": "npm -C ../vendor/pokemon-showdown ci --omit=dev && npm -C ../vendor/pokemon-showdown-client install --omit=dev"
   },
   "jest": {
     "preset": "ts-jest",

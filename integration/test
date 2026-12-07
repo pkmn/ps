@@ -9,10 +9,16 @@ const minimist = require('minimist');
 
 const argv = minimist(process.argv.slice(2), {default: {compile: true}});
 argv.compile = `${argv.compile}` === 'true';
-const shell = (cmd, cwd = __dirname) => child_process.execSync(cmd, {stdio: 'ignore', cwd});
+const shell = (cmd, cwd = __dirname, env = process.env) =>
+  child_process.execSync(cmd, {stdio: 'ignore', cwd, env});
 
 if (argv._[0] === 'sim') {
-  if (argv.compile) shell('node build', path.resolve(__dirname, '../vendor/pokemon-showdown'));
+  if (argv.compile) {
+    shell('node build', path.resolve(__dirname, '../vendor/pokemon-showdown'), {
+      ...process.env,
+      npm_config_omit: 'dev',
+    });
+  }
   const {MultiRandomRunner} = require('./src/test/sim');
 
   const options = Object.assign({totalGames: 100}, argv);

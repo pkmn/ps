@@ -25,17 +25,22 @@ const stringify = require('json-stringify-pretty-compact');
 
 const debug = process.argv[2] === '--debug';
 
-const exec = async (cmd, cwd = __dirname) => new Promise(resolve => {
-  child_process.exec(cmd, {cwd}, (error, stdout, stderr) => {
+const exec = async (cmd, cwd = __dirname, env = process.env) => new Promise(resolve => {
+  child_process.exec(cmd, {cwd, env}, (error, stdout, stderr) => {
     resolve([error ? error.code : 0, stdout, stderr]);
   });
 });
 
 const IGNORE_STDERR = true;
-const execOrDie = async (cmd, cwd = __dirname, ignoreStderr = !IGNORE_STDERR) => {
+const execOrDie = async (
+  cmd,
+  cwd = __dirname,
+  ignoreStderr = !IGNORE_STDERR,
+  env = process.env
+) => {
   const dir = path.relative(__dirname, cwd);
   console.log(dir ? `${cmd} \x1b[90m(${path.relative(__dirname, cwd)})\x1b[0m` : cmd);
-  const [error, stdout, stderr] = await exec(cmd, cwd);
+  const [error, stdout, stderr] = await exec(cmd, cwd, env);
   if (error || (!ignoreStderr && stderr)) throw new Error(`exec error ${error}: ${stderr}`);
   return stdout;
 };
@@ -803,7 +808,7 @@ const changes = async (where, last, now, repo) => ({
     }
 
     // The data files are Typescript, so we need to build to convert them to JS before requiring
-    await execOrDie(`node build`, ps);
+    await execOrDie(`node build`, ps, !IGNORE_STDERR, {...process.env, npm_config_omit: 'dev'});
 
     const TEXTS = {
       'moves.json': require(path.resolve(ps, 'dist/data/text/moves.js')).MovesText,

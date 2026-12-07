@@ -16,7 +16,7 @@ const dataDir = path.join(play, 'data');
 const jsDir = path.join(play, 'js');
 
 process.stdout.write('Building smogon/pokemon-showdown... ');
-child_process.execSync('node build', {cwd: ps});
+child_process.execSync('node build', {cwd: ps, env: {...process.env, npm_config_omit: 'dev'}});
 console.log('DONE');
 
 fs.mkdirSync(path.join(dataDir, 'text'), {recursive: true});
