@@ -2647,7 +2647,6 @@ export class Battle {
 				}
 				pokemon.clearVolatile(false);
 				pokemon.fainted = true;
-				pokemon.illusion = null;
 				pokemon.isActive = false;
 				pokemon.isStarted = false;
 				delete pokemon.terastallized;

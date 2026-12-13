@@ -564,6 +564,7 @@ const OVERRIDDEN = new Set([
   'sim/tools/index.ts',
   'test/main.js',
   'test/sim/abilities/emergencyexit.js',
+  'test/sim/abilities/illusion.js',
   'test/sim/dex.js',
   'test/sim/rulesets.js',
   'test/sim/team-validator/basic.js',
@@ -1041,6 +1042,7 @@ const changes = async (where, last, now, repo) => ({
     const skip = [
       '[Gen 5] Almost Any Ability',
       '[Gen 7] Balanced Hackmons',
+      '[Gen 9 Champions] Balanced Hackmons',
       '[Gen 9] AAA UU',
       '[Gen 9] National Dex Godly Gift',
       '[Gen 9] National Dex AAA',

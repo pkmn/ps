@@ -20,6 +20,7 @@ export default [...pkmn, {
   ],
   rules: {
     "@stylistic/eol-last": "off",
+    "@stylistic/function-paren-newline": "off",
     "@stylistic/indent": "off",
     "@stylistic/member-delimiter-style": "off",
     "@stylistic/no-mixed-spaces-and-tabs": "off",

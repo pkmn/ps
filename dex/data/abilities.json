@@ -1728,7 +1728,7 @@
       },
       "name": "Embody Aspect (Cornerstone)",
       "num": 304,
-      "shortDesc": "On switch-in, this Pokemon's Defense is raised by 1 stage."
+      "shortDesc": "Terastallized Cornerstone Mask Ogerpon: On switch-in, Defense is raised by 1 stage."
     },
     "embodyaspecthearthflame": {
       "flags": {
@@ -1741,7 +1741,7 @@
       },
       "name": "Embody Aspect (Hearthflame)",
       "num": 303,
-      "shortDesc": "On switch-in, this Pokemon's Attack is raised by 1 stage."
+      "shortDesc": "Terastallized Hearthflame Mask Ogerpon: On switch-in, Attack is raised by 1 stage."
     },
     "embodyaspectteal": {
       "flags": {
@@ -1754,7 +1754,7 @@
       },
       "name": "Embody Aspect (Teal)",
       "num": 301,
-      "shortDesc": "On switch-in, this Pokemon's Speed is raised by 1 stage."
+      "shortDesc": "Terastallized Teal Mask Ogerpon: On switch-in, Speed is raised by 1 stage."
     },
     "embodyaspectwellspring": {
       "flags": {
@@ -1767,7 +1767,7 @@
       },
       "name": "Embody Aspect (Wellspring)",
       "num": 302,
-      "shortDesc": "On switch-in, this Pokemon's Special Defense is raised by 1 stage."
+      "shortDesc": "Terastallized Wellspring Mask Ogerpon: On switch-in, Special Defense is raised by 1 stage."
     },
     "emergencyexit": {
       "flags": {},
