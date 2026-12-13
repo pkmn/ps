@@ -44,3 +44,8 @@ git push origin --force gh-pages
 # Checkout: gh-pages -> main
 
 git checkout -
+
+# Restore ignored files removed when switching off gh-pages
+
+cp $TMP/img/index.min.js img/build/index.min.js
+cp $TMP/img/index.js img/data/index.js
