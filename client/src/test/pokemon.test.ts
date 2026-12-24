@@ -152,6 +152,31 @@ describe('Pokemon', () => {
     expect(pokemon.statusState.sleepTurns).toBe(4);
   });
 
+  it('#copyVolatileFrom (Illusion)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Garchomp|Garchomp, M|357/357');
+    battle.add('|switch|p2a: Swanna|Swanna, F|291/291');
+    battle.add('|-terastallize|p2a: Swanna|Ground');
+    battle.add('|switch|p2a: Swanna|Swanna, F|261/261');
+    // The sim reports the disguise's types, which are not Zoroark's own
+    battle.add('|-start|p2a: Swanna|typechange|Ground|[silent]');
+    battle.add('|replace|p2a: Zoroark|Zoroark, F');
+    expect(battle.p2.active[0]!.types).toEqual(['Dark']);
+  });
+
+  it('#copyVolatileFrom (Illusion, type change)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Wynaut|Wynaut, M|331/331');
+    battle.add('|switch|p2a: Swanna|Swanna, F|291/291');
+    battle.add('|switch|p2a: Swanna|Swanna, F|261/261');
+    battle.add('|move|p1a: Wynaut|Soak|p2a: Swanna');
+    battle.add('|-start|p2a: Swanna|typechange|Water');
+    battle.add('|replace|p2a: Zoroark|Zoroark, F');
+    expect(battle.p2.active[0]!.types).toEqual(['Water']);
+  });
+
   it.todo('#rememberMove');
   it.todo('#useMove');
 
