@@ -242,7 +242,10 @@ export class Side {
       pokemon.illusion = undefined;
       pokemon.revealedDetails = pokemon.details;
     }
-    if (pokemon === oldpokemon) return;
+    if (pokemon === oldpokemon) {
+      if (pokemon.volatiles.typechange?.silent) delete pokemon.volatiles.typechange;
+      return;
+    }
 
     this.lastPokemon = oldpokemon;
     pokemon.clearVolatile();

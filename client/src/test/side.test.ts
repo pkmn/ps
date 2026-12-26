@@ -138,6 +138,22 @@ describe('Side', () => {
   });
 
   it.todo('#replace');
+
+  it('#replace (Illusion)', () => {
+    const side = new Side({gen: {num: 9}} as Battle, 0);
+    const pokemon = side.addPokemon({
+      details: 'Zoroark, F',
+      speciesForme: 'Zoroark',
+      searchid: 'p1: Zoroark|Zoroark, F',
+    } as DetailedPokemon);
+    side.active[0] = pokemon;
+    pokemon.addVolatile('typechange' as ID, {apparentType: 'Ground', silent: true});
+
+    side.replace(pokemon);
+
+    expect(pokemon.volatiles.typechange).toBeUndefined();
+  });
+
   it.todo('#switchOut');
 
   it('#swapTo', () => {

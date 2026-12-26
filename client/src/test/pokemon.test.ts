@@ -162,7 +162,10 @@ describe('Pokemon', () => {
     // The sim reports the disguise's types, which are not Zoroark's own
     battle.add('|-start|p2a: Swanna|typechange|Ground|[silent]');
     battle.add('|replace|p2a: Zoroark|Zoroark, F');
-    expect(battle.p2.active[0]!.types).toEqual(['Dark']);
+    const zoroark = battle.p2.active[0]!;
+    expect(zoroark.types).toEqual(['Dark']);
+    expect(zoroark.volatiles.typechange).toBeUndefined();
+    expect(battle.p2.team[0].terastallized).toBe('Ground');
   });
 
   it('#copyVolatileFrom (Illusion, type change)', () => {
@@ -175,6 +178,83 @@ describe('Pokemon', () => {
     battle.add('|-start|p2a: Swanna|typechange|Water');
     battle.add('|replace|p2a: Zoroark|Zoroark, F');
     expect(battle.p2.active[0]!.types).toEqual(['Water']);
+  });
+
+  it('#copyVolatileFrom (Illusion, sourced silent typechange)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Garchomp|Garchomp, M|357/357');
+    battle.add('|switch|p2a: Swanna|Swanna, F|291/291');
+    battle.add('|switch|p2a: Swanna|Swanna, F|261/261');
+    battle.add('|-start|p2a: Swanna|typechange|Water|[silent]|[from] format: Camomons Mod');
+    battle.add('|replace|p2a: Zoroark|Zoroark, F');
+    expect(battle.p2.active[0]!.types).toEqual(['Water']);
+  });
+
+  it('#copyVolatileFrom (Illusion, Terastallized)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|9');
+    battle.add('|switch|p1a: Garchomp|Garchomp, M|357/357');
+    battle.add('|switch|p2a: Swanna|Swanna, F|261/261');
+    battle.add('|-terastallize|p2a: Swanna|Ghost');
+    battle.add('|replace|p2a: Zoroark|Zoroark, F');
+    const zoroark = battle.p2.active[0]!;
+    expect(zoroark.terastallized).toBe('Ghost');
+    expect(zoroark.types).toEqual(['Ghost']);
+  });
+
+  it('#copyVolatileFrom (Illusion, request)', () => {
+    const battle = new Battle(gens);
+    battle.add('|gen|9');
+    battle.add('|poke|p2|Swanna, F');
+    battle.add('|poke|p2|Zoroark, F');
+    battle.add('|switch|p1a: Garchomp|Garchomp, M|357/357');
+    battle.add('|switch|p2a: Swanna|Swanna, F|291/291');
+    battle.add(`|request|${JSON.stringify({
+      wait: true,
+      side: {
+        id: 'p2',
+        name: 'Player 2',
+        pokemon: [
+          {
+            ident: 'p2: Swanna',
+            details: 'Swanna, F',
+            condition: '291/291',
+            active: true,
+            stats: {atk: 1, def: 1, spa: 1, spd: 1, spe: 1},
+            moves: ['scald'],
+            baseAbility: 'keeneye',
+            item: '',
+            pokeball: 'pokeball',
+          },
+          {
+            ident: 'p2: Zoroark',
+            details: 'Zoroark, F',
+            condition: '261/261',
+            active: false,
+            stats: {atk: 1, def: 1, spa: 1, spd: 1, spe: 1},
+            moves: ['darkpulse'],
+            baseAbility: 'illusion',
+            item: '',
+            pokeball: 'pokeball',
+          },
+        ],
+      },
+    })}`);
+    battle.add('|-terastallize|p2a: Swanna|Ground');
+    battle.add('|switch|p2a: Swanna|Swanna, F|261/261');
+    const zoroark = battle.p2.active[0]!;
+    expect(zoroark.speciesForme).toBe('Zoroark');
+    expect(zoroark.illusion?.speciesForme).toBe('Swanna');
+
+    battle.add('|-start|p2a: Swanna|typechange|Ground|[silent]');
+    expect(zoroark.types).toEqual(['Dark']);
+    expect(zoroark.volatiles.typechange).toBeUndefined();
+
+    battle.add('|replace|p2a: Zoroark|Zoroark, F');
+    expect(battle.p2.active[0]).toBe(zoroark);
+    expect(zoroark.types).toEqual(['Dark']);
+    expect(zoroark.volatiles.typechange).toBeUndefined();
   });
 
   it.todo('#rememberMove');

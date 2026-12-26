@@ -771,11 +771,12 @@ export class Handler implements Protocol.Handler {
         if (ofPoke && fromEffect?.id === 'reflecttype') {
           poke.copyTypesFrom(ofPoke);
         } else {
-          poke.removeVolatile('typeadd' as ID);
-          const apparentType = sanitizeName(args[3]) || '???';
           // A silent typechange without a source reports the types the opponent sees, which for
           // an Illusion are the disguise's
           const silent = !!kwArgs.silent && !kwArgs.from;
+          if (silent && poke.illusion) return;
+          poke.removeVolatile('typeadd' as ID);
+          const apparentType = sanitizeName(args[3]) || '???';
           poke.addVolatile('typechange' as ID, silent ? {apparentType, silent} : {apparentType});
         }
         break;
