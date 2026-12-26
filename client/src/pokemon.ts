@@ -14,6 +14,7 @@ interface EffectState {
   id: ID;
   level?: number;
   apparentType?: string;
+  silent?: boolean;
   type?: TypeName;
   stat?: StatID;
   speciesForme?: SpeciesName;
@@ -402,6 +403,8 @@ export class Pokemon implements DetailedPokemon, PokemonHealth {
       for (const volatile of VOLATILES) {
         delete this.volatiles[volatile];
       }
+    } else if (copySource === 'illusion' && this.volatiles.typechange?.silent) {
+      delete this.volatiles.typechange;
     }
     // Shed Tail doesn't need special handling because the source already has
     // its volatiles except Substitute cleared in switchOut.
